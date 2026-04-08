@@ -143,7 +143,7 @@ const Home = () => {
             <div className="value-icon">
               <BarChart3 size={40} />
             </div>
-            <h3 className="value-title">162-IQ Problem Solving</h3>
+            <h3 className="value-title">Innovative & Exclusive Solutions</h3>
             <p className="value-description">
               Our analytical approach identifies root causes, not just symptoms. We provide data-driven solutions 
               that create measurable ROI and long-term competitive advantages.

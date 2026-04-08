@@ -122,7 +122,7 @@ While Protecting Your Future
 
 **Card 1:**
 📊 Icon
-**162-IQ Problem Solving**
+**Innovative & Exclusive Solutions**
 Our analytical approach identifies root causes, not just symptoms. We provide data-driven solutions that create measurable ROI and long-term competitive advantages.
 
 **Card 2:**
