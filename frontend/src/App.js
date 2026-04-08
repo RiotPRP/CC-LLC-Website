@@ -4,6 +4,7 @@ import axios from "axios";
 import { motion } from "framer-motion";
 import { Mail, Phone, Factory, Flame, Wind, Gauge } from "lucide-react";
 import OvenScene from "./components/OvenScene";
+import CustomBuildTool from "./components/CustomBuildTool";
 import { toast } from "sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -70,7 +71,7 @@ function App() {
   return (
     <div className="App">
       {/* Hero Section with 3D Model */}
-      <section className="relative h-screen" data-testid="hero-section">
+      <section className="relative h-screen bg-black" data-testid="hero-section">
         <OvenScene />
         
         {/* Hero Overlay Content */}
@@ -83,8 +84,8 @@ function App() {
               className="max-w-3xl pointer-events-auto"
             >
               <h1 
-                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6 drop-shadow-lg"
-                style={{ fontFamily: "'Chivo', sans-serif", color: "#000000", textShadow: "2px 2px 4px rgba(255,255,255,0.5)" }}
+                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6"
+                style={{ fontFamily: "'Chivo', sans-serif", color: "#FFFFFF" }}
                 data-testid="hero-title"
               >
                 Custom-Engineered
@@ -94,8 +95,8 @@ function App() {
                 Curing Oven
               </h1>
               <p 
-                className="text-base md:text-lg mb-8 leading-relaxed font-semibold"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
+                className="text-base md:text-lg mb-8 leading-relaxed font-semibold text-white"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
                 data-testid="hero-subtitle"
               >
                 Precision of the Next Generation of American Metal Finishing.
@@ -200,6 +201,22 @@ function App() {
               description="1/2-inch control strip"
               delay={0.5}
             />
+            
+            <SpecCard 
+              icon={<Wind className="w-8 h-8" />}
+              label="Sealing System"
+              value="High-Temp Silicone"
+              description="Tubes & door seals"
+              delay={0.6}
+            />
+            
+            <SpecCard 
+              icon={<Factory className="w-8 h-8" />}
+              label="Intake Vent"
+              value="Top-Mounted"
+              description="Hottest to coldest"
+              delay={0.7}
+            />
 
             {/* Full Width Description */}
             <motion.div
@@ -280,6 +297,9 @@ function App() {
         </div>
       </section>
 
+      {/* Custom Build Tool */}
+      <CustomBuildTool />
+
       {/* CTA Section */}
       <section className="min-h-[60vh] brushed-steel py-20 px-8 relative overflow-hidden" data-testid="cta-section">
         <div 
@@ -327,21 +347,21 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="metal-texture border-t-2 border-black py-12 px-8" data-testid="footer">
+      <footer className="bg-black border-t-2 border-[#FF6600] py-12 px-8" data-testid="footer">
         <div className="container mx-auto max-w-7xl">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif", color: "#FF6600" }}>
                 Consummate Consulting
               </h3>
-              <p className="font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
+              <p className="font-medium text-white" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
                 Precision of the Next Generation of American Metal Finishing.
               </p>
             </div>
             
             <div>
               <h4 className="spec-label mb-4">Products</h4>
-              <ul className="space-y-2 font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
+              <ul className="space-y-2 font-medium text-white" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
                 <li>Custom Curing Ovens</li>
                 <li>Powder Coating Booths</li>
                 <li>Cart & Racking Systems</li>
@@ -351,7 +371,7 @@ function App() {
             
             <div>
               <h4 className="spec-label mb-4">Contact</h4>
-              <div className="space-y-3 font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
+              <div className="space-y-3 font-medium text-white" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4" style={{ color: "#FF6600" }} />
                   <a href="tel:9713377796" className="hover:text-[#FF6600] transition-colors">(971) 337-7796</a>
@@ -376,7 +396,7 @@ function App() {
             </div>
           </div>
           
-          <div className="mt-12 pt-8 border-t-2 border-black text-center text-sm font-semibold" style={{ color: "#000000" }}>
+          <div className="mt-12 pt-8 border-t-2 border-[#FF6600] text-center text-sm font-semibold text-white">
             <p>© 2026 Consummate Consulting. All rights reserved.</p>
           </div>
         </div>

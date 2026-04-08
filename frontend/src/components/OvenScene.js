@@ -15,7 +15,7 @@ function OvenScene() {
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xC8C8C8); // Brushed steel background
+    scene.background = new THREE.Color(0x000000); // Black background for hero
     sceneRef.current = scene;
 
     // Camera setup
@@ -291,7 +291,7 @@ function OvenScene() {
       </motion.button>
       
       {/* 3D Controls Info */}
-      <div className="absolute top-8 left-8 text-sm font-mono font-semibold" style={{ color: "#000000" }} data-testid="3d-controls-info">
+      <div className="absolute top-8 left-8 text-sm font-mono font-semibold text-white/80" data-testid="3d-controls-info">
         <p>Interactive 3D Model</p>
         <p>Auto-rotating view</p>
       </div>
