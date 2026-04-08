@@ -83,8 +83,8 @@ function App() {
               className="max-w-3xl pointer-events-auto"
             >
               <h1 
-                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6"
-                style={{ fontFamily: "'Chivo', sans-serif", color: "#FFFFFF" }}
+                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6 drop-shadow-lg"
+                style={{ fontFamily: "'Chivo', sans-serif", color: "#000000", textShadow: "2px 2px 4px rgba(255,255,255,0.5)" }}
                 data-testid="hero-title"
               >
                 Custom-Engineered
@@ -94,8 +94,8 @@ function App() {
                 Curing Oven
               </h1>
               <p 
-                className="text-base md:text-lg text-white/80 mb-8 leading-relaxed"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="text-base md:text-lg mb-8 leading-relaxed font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
                 data-testid="hero-subtitle"
               >
                 Precision of the Next Generation of American Metal Finishing.
@@ -124,14 +124,14 @@ function App() {
       </section>
 
       {/* Technical Specifications Section */}
-      <section className="min-h-screen bg-[#0A0A0A] py-20 px-8 grid-background" data-testid="specs-section">
+      <section className="min-h-screen brushed-steel py-20 px-8 grid-background" data-testid="specs-section">
         <div className="container mx-auto max-w-7xl">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
             className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4 uppercase"
-            style={{ fontFamily: "'Chivo', sans-serif", color: "#A1A1AA" }}
+            style={{ fontFamily: "'Chivo', sans-serif", color: "#000000" }}
           >
             Technical Specification
           </motion.h2>
@@ -152,7 +152,7 @@ function App() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-2 lg:row-span-2 section-border bg-[#141414] p-8 relative overflow-hidden"
+              className="lg:col-span-2 lg:row-span-2 section-border bg-gradient-to-br from-gray-200 to-gray-300 p-8 relative overflow-hidden"
               data-testid="honeycomb-showcase"
             >
               <img 
@@ -160,9 +160,9 @@ function App() {
                 alt="High-Density Honeycomb Membrane"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-8">
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
                 <p className="spec-label mb-2">Visual Reference</p>
-                <h4 className="text-2xl font-bold" style={{ fontFamily: "'Chivo', sans-serif" }}>
+                <h4 className="text-2xl font-bold text-white" style={{ fontFamily: "'Chivo', sans-serif" }}>
                   High-Density Honeycomb Membrane
                 </h4>
               </div>
@@ -206,14 +206,14 @@ function App() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="lg:col-span-2 section-border bg-[#141414] p-8"
+              className="lg:col-span-2 section-border metal-texture p-8"
               data-testid="anti-warping-info"
             >
               <p className="spec-label mb-4">Engineering Innovation</p>
-              <h4 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif" }}>
+              <h4 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif", color: "#000000" }}>
                 Anti-Warping Design Logic
               </h4>
-              <p className="text-white/70 leading-relaxed" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+              <p className="leading-relaxed font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
                 This dense distribution prevents localized pressure buildup and distributes thermal stress across 
                 the membrane, significantly reducing the risk of structural warping during high-temperature powder 
                 curing cycles. Enhanced resistance to thermal expansion and rapid thermal recovery for shorter cycle times.
@@ -224,7 +224,7 @@ function App() {
       </section>
 
       {/* Heat Recirculation System */}
-      <section className="min-h-screen bg-[#141414] py-20 px-8" data-testid="recirculation-section">
+      <section className="min-h-screen metal-texture py-20 px-8" data-testid="recirculation-section">
         <div className="container mx-auto max-w-7xl">
           <motion.h2
             initial={{ opacity: 0 }}
@@ -265,13 +265,13 @@ function App() {
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="section-border bg-[#1A1A1E] p-12 text-center"
+              className="section-border bg-gradient-to-br from-gray-200 to-gray-300 p-12 text-center"
             >
               <Wind className="w-24 h-24 mx-auto mb-6" style={{ color: "#FF6600" }} />
-              <h3 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif" }}>
+              <h3 className="text-3xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif", color: "#000000" }}>
                 Thermal Uniformity
               </h3>
-              <p className="text-white/70 text-lg" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+              <p className="text-lg font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
                 The 2-inch plenum spacing creates a near-continuous 'curtain' of rising heat from the 12-gauge 
                 industrial floor, guaranteeing zero cold spots on complex part geometries.
               </p>
@@ -281,9 +281,9 @@ function App() {
       </section>
 
       {/* CTA Section */}
-      <section className="min-h-[60vh] bg-[#0A0A0A] py-20 px-8 relative overflow-hidden" data-testid="cta-section">
+      <section className="min-h-[60vh] brushed-steel py-20 px-8 relative overflow-hidden" data-testid="cta-section">
         <div 
-          className="absolute inset-0 opacity-5"
+          className="absolute inset-0 opacity-10"
           style={{
             backgroundImage: 'url(https://images.pexels.com/photos/36121568/pexels-photo-36121568.jpeg)',
             backgroundSize: 'cover',
@@ -296,7 +296,7 @@ function App() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl lg:text-6xl font-black uppercase mb-8"
-            style={{ fontFamily: "'Chivo', sans-serif" }}
+            style={{ fontFamily: "'Chivo', sans-serif", color: "#000000", textShadow: "2px 2px 4px rgba(255,255,255,0.5)" }}
           >
             Ready for <span style={{ color: "#FF6600" }}>American Precision?</span>
           </motion.h2>
@@ -304,8 +304,8 @@ function App() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-white/80 mb-12"
-            style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+            className="text-lg md:text-xl mb-12 font-semibold"
+            style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
           >
             Customize this flagship oven to your exact specifications, or let us design 
             something innovative and proprietary for your unique needs.
@@ -327,21 +327,21 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#141414] border-t border-white/10 py-12 px-8" data-testid="footer">
+      <footer className="metal-texture border-t-2 border-black py-12 px-8" data-testid="footer">
         <div className="container mx-auto max-w-7xl">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <h3 className="text-2xl font-bold mb-4" style={{ fontFamily: "'Chivo', sans-serif", color: "#FF6600" }}>
                 Consummate Consulting
               </h3>
-              <p className="text-white/60" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+              <p className="font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
                 Precision of the Next Generation of American Metal Finishing.
               </p>
             </div>
             
             <div>
               <h4 className="spec-label mb-4">Products</h4>
-              <ul className="space-y-2 text-white/70" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+              <ul className="space-y-2 font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
                 <li>Custom Curing Ovens</li>
                 <li>Powder Coating Booths</li>
                 <li>Cart & Racking Systems</li>
@@ -351,14 +351,14 @@ function App() {
             
             <div>
               <h4 className="spec-label mb-4">Contact</h4>
-              <div className="space-y-3 text-white/70" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+              <div className="space-y-3 font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
                 <div className="flex items-center gap-2">
                   <Phone className="w-4 h-4" style={{ color: "#FF6600" }} />
-                  <a href="tel:9713377796" className="hover:text-white transition-colors">(971) 337-7796</a>
+                  <a href="tel:9713377796" className="hover:text-[#FF6600] transition-colors">(971) 337-7796</a>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4" style={{ color: "#FF6600" }} />
-                  <a href="mailto:sean@consummate-consulting.com" className="hover:text-white transition-colors">
+                  <a href="mailto:sean@consummate-consulting.com" className="hover:text-[#FF6600] transition-colors">
                     sean@consummate-consulting.com
                   </a>
                 </div>
@@ -367,7 +367,7 @@ function App() {
                     href="https://www.consummate-consulting.com" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#FF6600] transition-colors"
                   >
                     www.consummate-consulting.com
                   </a>
@@ -376,7 +376,7 @@ function App() {
             </div>
           </div>
           
-          <div className="mt-12 pt-8 border-t border-white/10 text-center text-white/50 text-sm">
+          <div className="mt-12 pt-8 border-t-2 border-black text-center text-sm font-semibold" style={{ color: "#000000" }}>
             <p>© 2026 Consummate Consulting. All rights reserved.</p>
           </div>
         </div>
@@ -385,14 +385,14 @@ function App() {
       {/* Contact Modal */}
       {showContact && (
         <div 
-          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
           onClick={() => setShowContact(false)}
           data-testid="contact-modal"
         >
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-[#141414] section-border p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="metal-texture section-border p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-3xl font-bold mb-6" style={{ fontFamily: "'Chivo', sans-serif", color: "#FF6600" }}>
@@ -406,8 +406,8 @@ function App() {
                 required
                 value={contactForm.name}
                 onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="contact-email-input"
@@ -416,8 +416,8 @@ function App() {
                 required
                 value={contactForm.email}
                 onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="contact-phone-input"
@@ -425,8 +425,8 @@ function App() {
                 placeholder="Phone"
                 value={contactForm.phone}
                 onChange={(e) => setContactForm({...contactForm, phone: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="contact-company-input"
@@ -434,8 +434,8 @@ function App() {
                 placeholder="Company"
                 value={contactForm.company}
                 onChange={(e) => setContactForm({...contactForm, company: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <textarea
                 data-testid="contact-message-input"
@@ -444,8 +444,8 @@ function App() {
                 rows={5}
                 value={contactForm.message}
                 onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <div className="flex gap-4">
                 <button 
@@ -472,14 +472,14 @@ function App() {
       {/* Quote Modal */}
       {showQuote && (
         <div 
-          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
           onClick={() => setShowQuote(false)}
           data-testid="quote-modal"
         >
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-[#141414] section-border p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="metal-texture section-border p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-3xl font-bold mb-6" style={{ fontFamily: "'Chivo', sans-serif", color: "#FF6600" }}>
@@ -493,8 +493,8 @@ function App() {
                 required
                 value={quoteForm.name}
                 onChange={(e) => setQuoteForm({...quoteForm, name: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="quote-email-input"
@@ -503,8 +503,8 @@ function App() {
                 required
                 value={quoteForm.email}
                 onChange={(e) => setQuoteForm({...quoteForm, email: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="quote-phone-input"
@@ -513,8 +513,8 @@ function App() {
                 required
                 value={quoteForm.phone}
                 onChange={(e) => setQuoteForm({...quoteForm, phone: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="quote-company-input"
@@ -523,15 +523,15 @@ function App() {
                 required
                 value={quoteForm.company}
                 onChange={(e) => setQuoteForm({...quoteForm, company: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <select
                 data-testid="quote-product-type-select"
                 value={quoteForm.product_type}
                 onChange={(e) => setQuoteForm({...quoteForm, product_type: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               >
                 <option value="Custom Curing Oven">Custom Curing Oven</option>
                 <option value="Powder Coating Booth">Powder Coating Booth</option>
@@ -545,8 +545,8 @@ function App() {
                 placeholder="Desired Dimensions (L x W x H)"
                 value={quoteForm.dimensions}
                 onChange={(e) => setQuoteForm({...quoteForm, dimensions: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="quote-quantity-input"
@@ -555,8 +555,8 @@ function App() {
                 min="1"
                 value={quoteForm.quantity}
                 onChange={(e) => setQuoteForm({...quoteForm, quantity: parseInt(e.target.value)})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <input
                 data-testid="quote-timeline-input"
@@ -564,8 +564,8 @@ function App() {
                 placeholder="Desired Timeline"
                 value={quoteForm.timeline}
                 onChange={(e) => setQuoteForm({...quoteForm, timeline: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <textarea
                 data-testid="quote-requirements-input"
@@ -574,8 +574,8 @@ function App() {
                 rows={5}
                 value={quoteForm.custom_requirements}
                 onChange={(e) => setQuoteForm({...quoteForm, custom_requirements: e.target.value})}
-                className="w-full bg-[#0A0A0A] border border-white/10 focus:border-[#FF6600] p-3 text-white outline-none"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+                className="w-full bg-white border-2 border-black focus:border-[#FF6600] p-3 outline-none font-semibold"
+                style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}
               />
               <div className="flex gap-4">
                 <button 
@@ -608,17 +608,17 @@ function SpecCard({ icon, label, value, description, delay }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay }}
-      className="section-border bg-[#141414] p-6 hover:orange-border-glow transition-all duration-300"
+      className="section-border metal-texture p-6 hover:shadow-lg transition-all duration-300"
       data-testid={`spec-card-${label.toLowerCase().replace(/\s+/g, '-')}`}
     >
       <div className="mb-4" style={{ color: "#FF6600" }}>
         {icon}
       </div>
       <p className="spec-label mb-2">{label}</p>
-      <h4 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Chivo', sans-serif" }}>
+      <h4 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Chivo', sans-serif", color: "#000000" }}>
         {value}
       </h4>
-      <p className="text-white/60 text-sm" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+      <p className="text-sm font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
         {description}
       </p>
     </motion.div>
@@ -627,11 +627,11 @@ function SpecCard({ icon, label, value, description, delay }) {
 
 function SystemFeature({ title, description }) {
   return (
-    <div className="section-border bg-[#1A1A1E] p-6" data-testid={`system-feature-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className="section-border bg-gradient-to-br from-gray-200 to-gray-300 p-6" data-testid={`system-feature-${title.toLowerCase().replace(/\s+/g, '-')}`}>
       <h4 className="text-xl font-bold mb-2" style={{ fontFamily: "'Chivo', sans-serif", color: "#FF6600" }}>
         {title}
       </h4>
-      <p className="text-white/70" style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}>
+      <p className="font-medium" style={{ fontFamily: "'IBM Plex Sans', sans-serif", color: "#000000" }}>
         {description}
       </p>
     </div>

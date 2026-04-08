@@ -10,12 +10,13 @@ root.render(
     <App />
     <Toaster 
       position="top-right"
-      theme="dark"
+      theme="light"
       toastOptions={{
         style: {
-          background: '#141414',
-          color: '#FFFFFF',
-          border: '1px solid rgba(255, 102, 0, 0.5)',
+          background: 'linear-gradient(135deg, #C8C8C8 0%, #E8E8E8 100%)',
+          color: '#000000',
+          border: '2px solid #000000',
+          fontWeight: '600',
         },
       }}
     />
