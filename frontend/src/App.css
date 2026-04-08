@@ -1,34 +1,77 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.App {
+  min-height: 100vh;
+  background-color: #0A0A0A;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.section-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.orange-border-glow {
+  border: 1px solid rgba(255, 102, 0, 0.5);
+  box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
 }
 
-.App-link {
-    color: #61dafb;
+.btn-orange {
+  background-color: #FF6600;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Chivo', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.btn-orange:hover {
+  background-color: #E65C00;
+  box-shadow: 0 0 20px rgba(255, 102, 0, 0.6);
+  transform: scale(1.02);
+}
+
+.btn-outline-orange {
+  background-color: transparent;
+  color: #FF6600;
+  border: 2px solid #FF6600;
+  padding: 12px 24px;
+  font-family: 'Chivo', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-orange:hover {
+  background-color: #FF6600;
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(255, 102, 0, 0.6);
+  transform: scale(1.02);
+}
+
+.spec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FF6600;
+}
+
+.spec-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  color: #FFFFFF;
+}
+
+.grid-background {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+canvas {
+  display: block;
 }

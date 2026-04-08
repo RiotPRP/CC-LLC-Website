@@ -1,12 +1,12 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -27,44 +27,97 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+class ContactInquiry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
+    name: str
+    email: EmailStr
+    phone: Optional[str] = None
+    company: Optional[str] = None
+    message: str
+    inquiry_type: str = "contact"
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class ContactInquiryCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: Optional[str] = None
+    company: Optional[str] = None
+    message: str
 
-# Add your routes to the router instead of directly to app
+class QuoteRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    email: EmailStr
+    phone: str
+    company: str
+    product_type: str
+    custom_requirements: str
+    dimensions: Optional[str] = None
+    quantity: Optional[int] = 1
+    timeline: Optional[str] = None
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class QuoteRequestCreate(BaseModel):
+    name: str
+    email: EmailStr
+    phone: str
+    company: str
+    product_type: str
+    custom_requirements: str
+    dimensions: Optional[str] = None
+    quantity: Optional[int] = 1
+    timeline: Optional[str] = None
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Consummate Consulting API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
+@api_router.post("/contact", response_model=ContactInquiry)
+async def create_contact_inquiry(input: ContactInquiryCreate):
+    inquiry_dict = input.model_dump()
+    inquiry_obj = ContactInquiry(**inquiry_dict)
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
+    doc = inquiry_obj.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
     
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+    _ = await db.contact_inquiries.insert_one(doc)
+    return inquiry_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
+@api_router.post("/quote", response_model=QuoteRequest)
+async def create_quote_request(input: QuoteRequestCreate):
+    quote_dict = input.model_dump()
+    quote_obj = QuoteRequest(**quote_dict)
     
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
+    doc = quote_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
     
-    return status_checks
+    _ = await db.quote_requests.insert_one(doc)
+    return quote_obj
+
+@api_router.get("/contact", response_model=List[ContactInquiry])
+async def get_contact_inquiries():
+    inquiries = await db.contact_inquiries.find({}, {"_id": 0}).to_list(1000)
+    
+    for inquiry in inquiries:
+        if isinstance(inquiry['timestamp'], str):
+            inquiry['timestamp'] = datetime.fromisoformat(inquiry['timestamp'])
+    
+    return inquiries
+
+@api_router.get("/quote", response_model=List[QuoteRequest])
+async def get_quote_requests():
+    quotes = await db.quote_requests.find({}, {"_id": 0}).to_list(1000)
+    
+    for quote in quotes:
+        if isinstance(quote['timestamp'], str):
+            quote['timestamp'] = datetime.fromisoformat(quote['timestamp'])
+    
+    return quotes
 
 # Include the router in the main app
 app.include_router(api_router)
