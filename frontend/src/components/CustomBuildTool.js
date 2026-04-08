@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Ruler, Flame, DoorClosed, Wind, Wrench, Send } from 'lucide-react';
+import { Ruler, Flame, DoorClosed, Wind, Wrench, Send, Box } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import ROICalculator from './ROICalculator';
 import ARViewer from './ARViewer';
+import Interactive3DConfigurator from './Interactive3DConfigurator';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -26,6 +27,7 @@ function CustomBuildTool() {
   });
 
   const [showConsultation, setShowConsultation] = useState(false);
+  const [show3DViewer, setShow3DViewer] = useState(false);
 
   const efficiencyFeatures = [
     { id: 'variable-speed-fan', name: 'Variable Speed Fan Control', description: 'Optimize airflow for different batch sizes, reducing energy waste' },
@@ -297,6 +299,16 @@ function CustomBuildTool() {
 
             {/* AR Viewer Button */}
             <ARViewer buildConfig={buildConfig} />
+
+            {/* 3D Interactive Viewer */}
+            <button
+              onClick={() => setShow3DViewer(true)}
+              className="btn-outline-orange w-full flex items-center justify-center gap-2 mt-2"
+              data-testid="open-3d-viewer-btn"
+            >
+              <Box className="w-5 h-5" />
+              View Interactive 3D Model
+            </button>
           </motion.div>
 
           {/* Efficiency Features */}
@@ -356,6 +368,13 @@ function CustomBuildTool() {
 
         {/* ROI Calculator */}
         <ROICalculator buildConfig={buildConfig} />
+
+        {/* Interactive 3D Configurator Modal */}
+        <Interactive3DConfigurator 
+          buildConfig={buildConfig}
+          isOpen={show3DViewer}
+          onClose={() => setShow3DViewer(false)}
+        />
       </div>
     </section>
   );

@@ -2,9 +2,11 @@ import React, { useState, useEffect } from "react";
 import "@/App.css";
 import axios from "axios";
 import { motion } from "framer-motion";
-import { Mail, Phone, Factory, Flame, Wind, Gauge } from "lucide-react";
-import OvenScene from "./components/OvenScene";
+import { Mail, Phone, Factory, Flame, Wind, Gauge, Box } from "lucide-react";
 import CustomBuildTool from "./components/CustomBuildTool";
+import OvenGallery from "./components/OvenGallery";
+import VideoDemo from "./components/VideoDemo";
+import Interactive3DConfigurator from "./components/Interactive3DConfigurator";
 import { toast } from "sonner";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -13,6 +15,7 @@ const API = `${BACKEND_URL}/api`;
 function App() {
   const [showContact, setShowContact] = useState(false);
   const [showQuote, setShowQuote] = useState(false);
+  const [show3DViewer, setShow3DViewer] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -70,59 +73,68 @@ function App() {
 
   return (
     <div className="App">
-      {/* Hero Section with 3D Model */}
-      <section className="relative h-screen bg-black" data-testid="hero-section">
-        <OvenScene />
-        
-        {/* Hero Overlay Content */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-          <div className="container mx-auto px-8 h-full flex flex-col justify-center">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="max-w-3xl pointer-events-auto"
+      {/* Hero Section - Clean without 3D background */}
+      <section className="relative min-h-screen bg-black flex items-center" data-testid="hero-section">
+        <div className="container mx-auto px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <h1 
+              className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6"
+              style={{ fontFamily: "'Chivo', sans-serif", color: "#FFFFFF" }}
+              data-testid="hero-title"
             >
-              <h1 
-                className="text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter mb-6"
-                style={{ fontFamily: "'Chivo', sans-serif", color: "#FFFFFF" }}
-                data-testid="hero-title"
+              Custom-Engineered
+              <br />
+              <span style={{ color: "#FF6600" }}>High-Density</span>
+              <br />
+              Curing Oven
+            </h1>
+            <p 
+              className="text-base md:text-lg mb-8 leading-relaxed font-semibold text-white max-w-2xl mx-auto"
+              style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+              data-testid="hero-subtitle"
+            >
+              Precision of the Next Generation of American Metal Finishing.
+              <br />
+              Optimized with High-Density Membrane Plenum System for unmatched thermal uniformity.
+            </p>
+            <div className="flex gap-4 flex-wrap justify-center">
+              <button 
+                className="btn-orange flex items-center gap-2"
+                onClick={() => setShow3DViewer(true)}
+                data-testid="view-3d-model-btn"
               >
-                Custom-Engineered
-                <br />
-                <span style={{ color: "#FF6600" }}>High-Density</span>
-                <br />
-                Curing Oven
-              </h1>
-              <p 
-                className="text-base md:text-lg mb-8 leading-relaxed font-semibold text-white"
-                style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
-                data-testid="hero-subtitle"
+                <Box className="w-5 h-5" />
+                View Interactive 3D Model
+              </button>
+              <button 
+                className="btn-orange"
+                onClick={() => setShowQuote(true)}
+                data-testid="request-quote-btn"
               >
-                Precision of the Next Generation of American Metal Finishing.
-                <br />
-                Optimized with High-Density Membrane Plenum System for unmatched thermal uniformity.
-              </p>
-              <div className="flex gap-4 flex-wrap">
-                <button 
-                  className="btn-orange"
-                  onClick={() => setShowQuote(true)}
-                  data-testid="request-quote-btn"
-                >
-                  Request Quote
-                </button>
-                <button 
-                  className="btn-outline-orange"
-                  onClick={() => setShowContact(true)}
-                  data-testid="contact-us-btn"
-                >
-                  Contact Us
-                </button>
-              </div>
-            </motion.div>
-          </div>
+                Request Quote
+              </button>
+              <button 
+                className="btn-outline-orange"
+                onClick={() => setShowContact(true)}
+                data-testid="contact-us-btn"
+              >
+                Contact Us
+              </button>
+            </div>
+          </motion.div>
         </div>
       </section>
+
+      {/* Video Demo */}
+      <VideoDemo />
+
+      {/* Photo Gallery */}
+      <OvenGallery />
 
       {/* Technical Specifications Section */}
       <section className="min-h-screen brushed-steel py-20 px-8 grid-background" data-testid="specs-section">
@@ -618,6 +630,22 @@ function App() {
           </motion.div>
         </div>
       )}
+
+      {/* Interactive 3D Configurator Modal */}
+      <Interactive3DConfigurator 
+        buildConfig={{
+          length: '10',
+          width: '8',
+          height: '6',
+          burnerPosition: 'top',
+          doorConfig: 'double',
+          conveyorTubes: '0',
+          fuelType: 'natural-gas',
+          additionalFeatures: []
+        }}
+        isOpen={show3DViewer}
+        onClose={() => setShow3DViewer(false)}
+      />
     </div>
   );
 }
