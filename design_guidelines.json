@@ -1,0 +1,95 @@
+{
+  "theme": "dark",
+  "archetype": "4",
+  "archetype_name": "Swiss & High-Contrast (Industrial/Engineering Variant)",
+  "brand_colors": {
+    "primary": "#FF6600",
+    "primary_hover": "#E65C00",
+    "primary_glow": "rgba(255, 102, 0, 0.4)",
+    "background_base": "#0A0A0A",
+    "background_surface": "#141414",
+    "background_elevated": "#1A1A1E",
+    "border_subtle": "rgba(255, 255, 255, 0.1)",
+    "border_active": "rgba(255, 102, 0, 0.5)",
+    "text_main": "#FFFFFF",
+    "text_muted": "#A1A1AA",
+    "text_accent": "#FF6600"
+  },
+  "typography": {
+    "fonts": {
+      "headings": "'Chivo', sans-serif",
+      "body": "'IBM Plex Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl tracking-tighter font-black uppercase",
+      "h2": "text-3xl md:text-4xl lg:text-5xl tracking-tight font-bold",
+      "h3": "text-xl md:text-2xl tracking-tight font-bold uppercase text-muted",
+      "h4": "text-lg font-bold uppercase",
+      "body": "text-base leading-relaxed text-muted",
+      "label": "text-xs tracking-[0.2em] uppercase font-mono text-accent"
+    },
+    "install_instructions": "Add Chivo, IBM Plex Sans, and JetBrains Mono from Google Fonts."
+  },
+  "spacing_and_layout": {
+    "philosophy": "CAD/Blueprint structure. Rigid grids, asymmetrical bento layouts, generous paddings (p-8 to p-16) inside containers. Use borders to create visible structure.",
+    "grid_system": "Grid Borders (The 'Technical' Look): 1px borders (border-white/10) to expose the skeleton. Avoid rounded corners (max rounded-sm) to maintain an industrial, cut-metal aesthetic.",
+    "hero_section": "Split or overlay with interactive 3D model canvas. Heavy reliance on typography and the 3D interaction. Overlay the honeycomb texture subtly in the background."
+  },
+  "surfaces_and_borders": {
+    "panels": "Solid backgrounds (#141414) with sharp 1px border-white/10. No glassmorphism (feels too fragile). Use 'Tracing Beam' or orange glowing borders for active states or highlighted technical specs.",
+    "buttons": "Brutalist. Solid orange backgrounds or transparent with orange border and text. Square corners. Hover states must have a subtle scale and glow."
+  },
+  "motion_and_interaction": {
+    "micro_interactions": "Snappy, mechanical transitions. Hover states on specs highlight the relevant 3D part (if possible) or trigger an orange border illumination.",
+    "scroll": "Smooth scrolling via Lenis. Staggered fade-up for bento grid items.",
+    "model_viewer": "Interactive 3D canvas (React Three Fiber) allowing orbit controls, zoom, and 'exploded view' toggles."
+  },
+  "components": {
+    "libraries": [
+      "lucide-react (Icons)",
+      "framer-motion (Animations)",
+      "@react-three/fiber (3D rendering)",
+      "@react-three/drei (3D helpers/controls)",
+      "three (3D engine core)"
+    ],
+    "shadcn_overrides": {
+      "card": "Override default rounded corners to rounded-none or rounded-sm. Make borders border-white/10.",
+      "input": "Square borders, bg-[#141414], focus:border-orange-500, font-mono for text entry."
+    },
+    "custom_elements": [
+      "3D Model Canvas: A dedicated section for the React Three Fiber canvas.",
+      "Technical Spec Bento Box: A grid displaying specs (Plenum density, dimensions) with monospaced data readouts.",
+      "Cutaway Maintenance Overlay: Custom UI over the 3D model to toggle 'Exploded View' or 'Internal Airflow'."
+    ]
+  },
+  "media": {
+    "image_urls": {
+      "honeycomb_membrane": {
+        "url": "https://customer-assets.emergentagent.com/job_thermal-engineering/artifacts/iv3e77d1_1000009983.jpg",
+        "description": "User provided image of the high-density honeycomb membrane with orange illumination. Use prominently in the technical specifications section."
+      },
+      "metal_texture": {
+        "url": "https://images.pexels.com/photos/36121568/pexels-photo-36121568.jpeg",
+        "description": "Close-up metallic surface pattern. Use as a low-opacity (5-10%) background texture in specific sections (e.g., CTA or footer)."
+      },
+      "diamond_plate": {
+        "url": "https://images.pexels.com/photos/5308536/pexels-photo-5308536.jpeg",
+        "description": "Detailed diamond plate metal. Use as an accent texture or placeholder for internal floor images."
+      },
+      "industrial_bg": {
+        "url": "https://images.unsplash.com/photo-1773966071353-0956f870e034",
+        "description": "Industrial setting with stacked metal rods. Good for a moody background image with heavy black gradient overlay (bg-black/80)."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install Three.js, @react-three/fiber, and @react-three/drei for the 3D interactive viewer.",
+    "Since we do not have a real 3D model (.gltf/.glb) of the oven, use Three.js primitives (BoxGeometry, CylinderGeometry) to create a 'Placeholder' stylized 3D representation of an industrial oven with front/back double doors, trifold extensions, and a top burner box.",
+    "Implement an 'Exploded View' button that animates the 3D components apart to reveal the 'Internal Airflow' and honeycomb membrane floor (using framer-motion-3d or react-spring/three if needed, or simply mutating positions in a useFrame hook).",
+    "Ensure the hero typography uses the Chivo font with extreme weight (font-black) and tight tracking.",
+    "The layout should feel like a technical schematic: use visible grid lines (border-white/10), monospaced labels for data points, and stark contrast.",
+    "Implement a contact/quote form styled with industrial brutalism (square corners, dark inputs, safety orange focus rings).",
+    "Make sure all interactive buttons include data-testid attributes for testing."
+  ]
+}
