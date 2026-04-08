@@ -1776,6 +1776,128 @@ img {
   }
 }
 
+
+/* Coming Soon Section */
+.coming-soon-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  padding: var(--space-xxl) 0;
+}
+
+.coming-soon-icon {
+  color: var(--safety-orange);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  justify-content: center;
+}
+
+.coming-soon-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+.coming-soon-subtitle {
+  font-size: 1.15rem;
+  color: var(--steel-medium);
+  max-width: 700px;
+  margin: 0 auto var(--space-xxl);
+  line-height: 1.7;
+}
+
+.coming-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xxl);
+}
+
+.coming-soon-card {
+  padding: var(--space-xl);
+  background: var(--slate-dark);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.coming-soon-card:hover {
+  border-color: var(--safety-orange);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(255, 159, 0, 0.15);
+}
+
+.coming-soon-card-icon {
+  color: var(--safety-orange);
+  margin-bottom: var(--space-md);
+}
+
+.coming-soon-card-title {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-md);
+  color: var(--steel-light);
+}
+
+.coming-soon-card-description {
+  color: var(--steel-medium);
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+.coming-soon-specs {
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--safety-orange);
+}
+
+.specs-title {
+  font-size: 1.1rem;
+  color: var(--safety-orange);
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.specs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.specs-list li {
+  padding: 8px 0;
+  padding-left: var(--space-md);
+  color: var(--steel-medium);
+  font-size: 0.95rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.specs-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--safety-orange);
+  font-weight: bold;
+}
+
+.coming-soon-cta {
+  padding: var(--space-xl);
+  background: var(--slate-medium);
+  border: 2px solid var(--safety-orange);
+  text-align: center;
+}
+
+.coming-soon-cta-text {
+  font-size: 1.1rem;
+  color: var(--steel-medium);
+  max-width: 600px;
+  margin: 0 auto var(--space-lg);
+  line-height: 1.7;
+}
+
 /* ================================================
    UTILITY CLASSES
    ================================================ */

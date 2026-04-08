@@ -1,25 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, Wind, Droplets, CheckCircle, ArrowRight } from 'lucide-react';
+import { Flame, Wind, Droplets, CheckCircle, ArrowRight, Wrench } from 'lucide-react';
 import { Button } from '../components/ui/button';
-import { catalogItems } from '../data/mock';
 
 const Catalog = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  
-  const categories = ['All', 'Powder Coating Ovens', 'Powder Coating Booths', 'Parts Washing Systems'];
-  
-  const filteredItems = selectedCategory === 'All' 
-    ? catalogItems 
-    : catalogItems.filter(item => item.category === selectedCategory);
-
-  const getCategoryIcon = (category) => {
-    if (category.includes('Oven')) return <Flame size={24} />;
-    if (category.includes('Booth')) return <Wind size={24} />;
-    if (category.includes('Washing')) return <Droplets size={24} />;
-    return null;
-  };
-
   return (
     <div className="catalog-page">
       {/* Hero Section */}
@@ -38,66 +22,77 @@ const Catalog = () => {
         </div>
       </section>
 
-      {/* Category Filter */}
-      <section className="catalog-filter-section">
-        <div className="catalog-filters">
-          {categories.map((category) => (
-            <button
-              key={category}
-              className={`filter-button ${selectedCategory === category ? 'filter-active' : ''}`}
-              onClick={() => setSelectedCategory(category)}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* Catalog Grid */}
+      {/* Coming Soon Section */}
       <section className="catalog-section">
-        <div className="catalog-grid">
-          {filteredItems.map((item) => (
-            <div key={item.id} className="catalog-card">
-              <div className="catalog-image-container">
-                <img src={item.image} alt={item.title} className="catalog-image" />
-                <div className="catalog-category-badge">
-                  {getCategoryIcon(item.category)}
-                  <span>{item.category}</span>
-                </div>
+        <div className="coming-soon-container">
+          <div className="coming-soon-icon">
+            <Wrench size={64} />
+          </div>
+          <h2 className="coming-soon-title">
+            Flagship Equipment<br />
+            <span className="text-brand">Coming Soon</span>
+          </h2>
+          <p className="coming-soon-subtitle">
+            We're finalizing the specifications for our flagship powder coating oven and booth designs. 
+            Each system will be custom-built to meet your shop's exact requirements.
+          </p>
+
+          <div className="coming-soon-grid">
+            <div className="coming-soon-card">
+              <div className="coming-soon-card-icon">
+                <Flame size={40} />
               </div>
-              
-              <div className="catalog-content">
-                <h3 className="catalog-title">{item.title}</h3>
-                
-                <div className="catalog-specs">
-                  <h4 className="catalog-section-title">Technical Specifications</h4>
-                  <ul className="catalog-list">
-                    {item.specs.map((spec, index) => (
-                      <li key={index} className="catalog-spec-item">{spec}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="catalog-features">
-                  <h4 className="catalog-section-title">Key Features</h4>
-                  <ul className="catalog-list">
-                    {item.features.map((feature, index) => (
-                      <li key={index} className="catalog-feature-item">
-                        <CheckCircle size={16} className="catalog-check" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link to="/contact">
-                  <Button className="btn-secondary-custom w-full">
-                    Request Custom Quote
-                  </Button>
-                </Link>
+              <h3 className="coming-soon-card-title">Flagship Powder Coating Oven</h3>
+              <p className="coming-soon-card-description">
+                High-efficiency batch and conveyor ovens designed to your specifications. 
+                Custom chamber sizes, multiple heat source options, and precision temperature control.
+              </p>
+              <div className="coming-soon-specs">
+                <h4 className="specs-title">General Capabilities:</h4>
+                <ul className="specs-list">
+                  <li>Custom chamber dimensions to fit your parts</li>
+                  <li>Temperature range: 200°F - 500°F</li>
+                  <li>Natural gas or electric heating</li>
+                  <li>PLC controls with programmable profiles</li>
+                  <li>Energy-efficient insulation systems</li>
+                </ul>
               </div>
             </div>
-          ))}
+
+            <div className="coming-soon-card">
+              <div className="coming-soon-card-icon">
+                <Wind size={40} />
+              </div>
+              <h3 className="coming-soon-card-title">Flagship Powder Coating Booth</h3>
+              <p className="coming-soon-card-description">
+                Advanced application booths with optimal airflow, powder recovery, and ergonomic design. 
+                Built to maximize efficiency and minimize material waste.
+              </p>
+              <div className="coming-soon-specs">
+                <h4 className="specs-title">General Capabilities:</h4>
+                <ul className="specs-list">
+                  <li>Custom booth dimensions for your workflow</li>
+                  <li>Optimal face velocity (100-150 FPM)</li>
+                  <li>Cartridge or cyclone powder recovery</li>
+                  <li>Class I Div. II certified lighting</li>
+                  <li>Up to 95% powder reclaim capability</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div className="coming-soon-cta">
+            <p className="coming-soon-cta-text">
+              Interested in learning more about our custom equipment solutions? 
+              Contact us to discuss your specific needs and get early access to our flagship designs.
+            </p>
+            <Link to="/contact">
+              <Button className="btn-primary-custom">
+                Schedule Consultation
+                <ArrowRight className="ml-2" size={20} />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -142,94 +137,6 @@ const Catalog = () => {
               our process engineering expertise with their manufacturing precision to deliver systems that exceed 
               industry standards.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Custom Design Process */}
-      <section className="custom-design-section">
-        <div className="section-header">
-          <div className="section-label">THE DESIGN PROCESS</div>
-          <h2 className="section-title">From Concept to<br />Commission</h2>
-        </div>
-
-        <div className="design-process-grid">
-          <div className="design-step">
-            <div className="design-step-number">01</div>
-            <h3 className="design-step-title">Site Assessment</h3>
-            <p className="design-step-description">
-              We visit your facility to understand workflow, space constraints, utility availability, 
-              and production requirements.
-            </p>
-          </div>
-
-          <div className="design-step">
-            <div className="design-step-number">02</div>
-            <h3 className="design-step-title">Requirements Analysis</h3>
-            <p className="design-step-description">
-              Detailed discussion of your production volume, part sizes, quality standards, and 
-              future growth plans.
-            </p>
-          </div>
-
-          <div className="design-step">
-            <div className="design-step-number">03</div>
-            <h3 className="design-step-title">Engineering & Design</h3>
-            <p className="design-step-description">
-              Our team creates detailed specifications, CAD drawings, and material lists for your 
-              custom equipment.
-            </p>
-          </div>
-
-          <div className="design-step">
-            <div className="design-step-number">04</div>
-            <h3 className="design-step-title">Fabrication</h3>
-            <p className="design-step-description">
-              Equipment is built to specification at Rohner's facility with continuous quality control 
-              and progress updates.
-            </p>
-          </div>
-
-          <div className="design-step">
-            <div className="design-step-number">05</div>
-            <h3 className="design-step-title">Installation & Training</h3>
-            <p className="design-step-description">
-              On-site installation, system commissioning, and comprehensive operator training to ensure 
-              optimal performance.
-            </p>
-          </div>
-
-          <div className="design-step">
-            <div className="design-step-number">06</div>
-            <h3 className="design-step-title">Ongoing Support</h3>
-            <p className="design-step-description">
-              Continuous access to technical support through our tiered subscription model for long-term 
-              success.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="catalog-cta-section">
-        <div className="catalog-cta-content">
-          <h2 className="catalog-cta-title">Ready to Design Your System?</h2>
-          <p className="catalog-cta-text">
-            Every operation is unique. Let's discuss your specific requirements and design equipment 
-            that perfectly fits your workflow and budget.
-          </p>
-          <div className="catalog-cta-buttons">
-            <Link to="/contact">
-              <Button className="btn-primary-custom">
-                Request Custom Quote
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-            </Link>
-            <Link to="/services">
-              <Button className="btn-secondary-custom">
-                Explore Services
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
