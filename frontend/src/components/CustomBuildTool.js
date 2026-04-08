@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Ruler, Flame, DoorClosed, Wind, Wrench, Send } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
+import ROICalculator from './ROICalculator';
+import ARViewer from './ARViewer';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -29,7 +31,7 @@ function CustomBuildTool() {
     { id: 'variable-speed-fan', name: 'Variable Speed Fan Control', description: 'Optimize airflow for different batch sizes, reducing energy waste' },
     { id: 'insulated-walls', name: 'Triple-Layer Insulation', description: '6-inch mineral wool + ceramic fiber, reduces heat loss by 40%' },
     { id: 'heat-recovery', name: 'Exhaust Heat Recovery System', description: 'Recapture exhaust heat to preheat incoming air, 25% gas savings' },
-    { id: 'zone-heating', name: 'Multi-Zone Heating', description: 'Heat only occupied sections for partial loads, maximize efficiency' },
+    { id: 'modular-plenum', name: 'Modular Zone Plenum System', description: 'Sectioned plenum boxes with individual damper controls - heat front/middle/back zones independently for partial loads' },
     { id: 'quick-seal-doors', name: 'Quick-Seal Pneumatic Doors', description: 'Faster loading cycles, minimizes heat escape' },
     { id: 'smart-batch', name: 'Smart Batch Sizing', description: 'Adjustable conveyor spacing for optimal part density' },
     { id: 'thermal-mass', name: 'Optimized Thermal Mass', description: 'Lightweight refractory for faster heat-up, lower standby costs' },
@@ -292,6 +294,9 @@ function CustomBuildTool() {
                 email <a href="mailto:sean@consummate-consulting.com" className="text-[#FF6600] hover:underline">sean@consummate-consulting.com</a>
               </p>
             </div>
+
+            {/* AR Viewer Button */}
+            <ARViewer buildConfig={buildConfig} />
           </motion.div>
 
           {/* Efficiency Features */}
@@ -348,6 +353,9 @@ function CustomBuildTool() {
             </div>
           </motion.div>
         </div>
+
+        {/* ROI Calculator */}
+        <ROICalculator buildConfig={buildConfig} />
       </div>
     </section>
   );
