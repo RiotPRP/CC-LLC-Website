@@ -66,13 +66,15 @@ const Catalog = () => {
               <h3 className="coming-soon-card-title">Flagship Powder Coating Booth</h3>
               <p className="coming-soon-card-description">
                 Advanced application booths with optimal airflow, powder recovery, and ergonomic design. 
-                Built to maximize efficiency and minimize material waste.
+                Built to maximize efficiency and minimize material waste. All booths come equipped with variable 
+                speed drives on fans for precise airflow control.
               </p>
               <div className="coming-soon-specs">
                 <h4 className="specs-title">General Capabilities:</h4>
                 <ul className="specs-list">
                   <li>Custom booth dimensions for your workflow</li>
                   <li>Optimal face velocity (100-150 FPM)</li>
+                  <li>Variable speed drive fans for precise control</li>
                   <li>Cartridge or cyclone powder recovery</li>
                   <li>Class I Div. II certified lighting</li>
                   <li>Up to 95% powder reclaim capability</li>

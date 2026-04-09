@@ -399,11 +399,12 @@ High-efficiency batch and conveyor ovens designed to your specifications. Custom
 **Card 2: Flagship Powder Coating Booth**
 💨 Icon (Orange)
 
-Advanced application booths with optimal airflow, powder recovery, and ergonomic design. Built to maximize efficiency and minimize material waste.
+Advanced application booths with optimal airflow, powder recovery, and ergonomic design. Built to maximize efficiency and minimize material waste. All booths come equipped with variable speed drives on fans for precise airflow control.
 
 **General Capabilities:**
 • Custom booth dimensions for your workflow
 • Optimal face velocity (100-150 FPM)
+• Variable speed drive fans for precise control
 • Cartridge or cyclone powder recovery
 • Class I Div. II certified lighting
 • Up to 95% powder reclaim capability

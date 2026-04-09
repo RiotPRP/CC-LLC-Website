@@ -56,6 +56,14 @@ body {
   overflow-x: hidden;
 }
 
+/* Hide Emergent Badge */
+#emergent-badge {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .App {
   min-height: 100vh;
   display: flex;
