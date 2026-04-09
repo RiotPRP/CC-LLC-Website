@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, RotateCw, Eye, EyeOff, Maximize2 } from 'lucide-react';
+import { X, RotateCw, Eye, EyeOff } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as THREE from 'three';
 
@@ -17,18 +17,15 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen || !canvasRef.current) return;
 
-    // Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xF5F5F5);
+    scene.background = new THREE.Color(0xF0F0F0);
     sceneRef.current = scene;
 
-    // Camera
     const camera = new THREE.PerspectiveCamera(45, 800 / 600, 0.1, 1000);
-    camera.position.set(10, 5, 10);
+    camera.position.set(12, 6, 12);
     camera.lookAt(0, 0, 0);
     cameraRef.current = camera;
 
-    // Renderer
     const renderer = new THREE.WebGLRenderer({ 
       canvas: canvasRef.current,
       antialias: true 
@@ -37,36 +34,32 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
     renderer.shadowMap.enabled = true;
     rendererRef.current = renderer;
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    keyLight.position.set(10, 10, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    keyLight.position.set(15, 15, 10);
     keyLight.castShadow = true;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
-    fillLight.position.set(-10, 5, -5);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+    fillLight.position.set(-10, 10, -10);
     scene.add(fillLight);
 
-    // Create oven
     createOven(scene, buildConfig, showInterior);
 
-    // Animation loop
     let animationId;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
       
       if (autoRotate && ovenGroupRef.current) {
-        ovenGroupRef.current.rotation.y += 0.005;
+        ovenGroupRef.current.rotation.y += 0.003;
       }
       
       renderer.render(scene, camera);
     };
     animate();
 
-    // Mouse controls
     const handleMouseDown = (e) => {
       mouseDown.current = true;
       mousePos.current = { x: e.clientX, y: e.clientY };
@@ -79,7 +72,7 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
       const deltaY = e.clientY - mousePos.current.y;
       
       ovenGroupRef.current.rotation.y += deltaX * 0.01;
-      ovenGroupRef.current.rotation.x += deltaY * 0.01;
+      ovenGroupRef.current.rotation.x = Math.max(-Math.PI/4, Math.min(Math.PI/4, ovenGroupRef.current.rotation.x + deltaY * 0.01));
       
       mousePos.current = { x: e.clientX, y: e.clientY };
     };
@@ -104,7 +97,6 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
   }, [isOpen, buildConfig, showInterior, autoRotate]);
 
   const createOven = (scene, config, showInside) => {
-    // Clear previous oven
     if (ovenGroupRef.current) {
       scene.remove(ovenGroupRef.current);
     }
@@ -116,193 +108,232 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
     const width = parseFloat(config.width) || 8;
     const height = parseFloat(config.height) || 6;
 
-    // Scale factor (1 foot = 0.6 units for better viewing)
-    const scale = 0.6;
+    const scale = 0.4;
     const l = length * scale;
     const w = width * scale;
     const h = height * scale;
 
-    // Brushed steel material
+    // Materials
     const steelMaterial = new THREE.MeshStandardMaterial({
-      color: 0xC0C0C0,
-      metalness: 0.9,
+      color: 0xD0D0D0,
+      metalness: 0.6,
+      roughness: 0.4
+    });
+
+    const orangeMaterial = new THREE.MeshStandardMaterial({
+      color: 0xFF6600,
+      metalness: 0.5,
       roughness: 0.3
     });
 
-    // Orange frame material
-    const orangeMaterial = new THREE.MeshStandardMaterial({
-      color: 0xFF6600,
-      metalness: 0.8,
-      roughness: 0.2
-    });
-
-    // Main oven body (brushed steel)
-    const bodyGeometry = new THREE.BoxGeometry(l, h, w);
-    const bodyMaterial = showInside 
-      ? new THREE.MeshStandardMaterial({ 
-          color: 0xC0C0C0, 
-          metalness: 0.9, 
-          roughness: 0.3,
-          transparent: true,
-          opacity: 0.3,
-          side: THREE.DoubleSide
-        })
-      : steelMaterial;
-    const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-    group.add(body);
-
-    // Left plenum with orange honeycomb vents
-    const plenumWidth = 0.3;
-    const leftPlenum = new THREE.Mesh(
-      new THREE.BoxGeometry(plenumWidth, h, w),
+    // Create box structure with separate walls
+    const wallThickness = 0.05;
+    
+    // LEFT WALL (honeycomb plenum side)
+    const leftWall = new THREE.Mesh(
+      new THREE.BoxGeometry(wallThickness, h, w),
       steelMaterial
     );
-    leftPlenum.position.set(-l/2 - plenumWidth/2, 0, 0);
-    group.add(leftPlenum);
+    leftWall.position.x = -l/2;
+    group.add(leftWall);
 
-    // Orange vent rings on left plenum
-    const ventGeometry = new THREE.TorusGeometry(0.15, 0.02, 8, 16);
-    for (let i = 0; i < 30; i++) {
-      const row = Math.floor(i / 6);
-      const col = i % 6;
-      const y = (row - 2.5) * 0.8;
-      const z = (col - 2.5) * 0.8;
-      
-      const vent = new THREE.Mesh(ventGeometry, orangeMaterial);
-      vent.position.set(-l/2 - plenumWidth, y, z);
-      vent.rotation.y = Math.PI / 2;
-      group.add(vent);
+    // Honeycomb circles on left wall
+    const rows = Math.floor(h / 0.5) + 1;
+    const cols = Math.floor(w / 0.4) + 1;
+    
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const y = (row / (rows - 1) - 0.5) * (h - 0.4);
+        const z = (col / (cols - 1) - 0.5) * (w - 0.4);
+        
+        const circle = new THREE.Mesh(
+          new THREE.CircleGeometry(0.1, 16),
+          new THREE.MeshStandardMaterial({
+            color: 0xFF8833,
+            emissive: 0xFF6600,
+            emissiveIntensity: 0.3
+          })
+        );
+        circle.position.set(-l/2 - 0.03, y, z);
+        circle.rotation.y = Math.PI / 2;
+        group.add(circle);
+      }
     }
 
-    // Right plenum (mirror)
-    const rightPlenum = leftPlenum.clone();
-    rightPlenum.position.set(l/2 + plenumWidth/2, 0, 0);
-    group.add(rightPlenum);
+    // Intake vent (top middle left wall) - orange
+    const intakeVent = new THREE.Mesh(
+      new THREE.BoxGeometry(0.08, 0.6, 0.5),
+      orangeMaterial
+    );
+    intakeVent.position.set(-l/2 - 0.05, h/2 - 0.4, 0);
+    group.add(intakeVent);
 
-    // Orange vents on right
-    for (let i = 0; i < 30; i++) {
-      const row = Math.floor(i / 6);
-      const col = i % 6;
-      const y = (row - 2.5) * 0.8;
-      const z = (col - 2.5) * 0.8;
-      
-      const vent = new THREE.Mesh(ventGeometry, orangeMaterial);
-      vent.position.set(l/2 + plenumWidth, y, z);
-      vent.rotation.y = Math.PI / 2;
-      group.add(vent);
+    // RIGHT WALL (honeycomb, no intake)
+    const rightWall = new THREE.Mesh(
+      new THREE.BoxGeometry(wallThickness, h, w),
+      steelMaterial
+    );
+    rightWall.position.x = l/2;
+    group.add(rightWall);
+
+    // Honeycomb circles on right wall (mirror)
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const y = (row / (rows - 1) - 0.5) * (h - 0.4);
+        const z = (col / (cols - 1) - 0.5) * (w - 0.4);
+        
+        const circle = new THREE.Mesh(
+          new THREE.CircleGeometry(0.1, 16),
+          new THREE.MeshStandardMaterial({
+            color: 0xFF8833,
+            emissive: 0xFF6600,
+            emissiveIntensity: 0.3
+          })
+        );
+        circle.position.set(l/2 + 0.03, y, z);
+        circle.rotation.y = -Math.PI / 2;
+        group.add(circle);
+      }
     }
 
-    // Doors with orange frames
-    if (config.doorConfig === 'double' || !config.doorConfig) {
-      // Front door with orange frame
-      const doorFrameGeometry = new THREE.BoxGeometry(l * 0.95, h * 0.9, 0.15);
-      const frontDoorFrame = new THREE.Mesh(doorFrameGeometry, orangeMaterial);
-      frontDoorFrame.position.set(0, 0, w/2 + 0.1);
-      group.add(frontDoorFrame);
+    // TOP & BOTTOM
+    const top = new THREE.Mesh(
+      new THREE.BoxGeometry(l, wallThickness, w),
+      steelMaterial
+    );
+    top.position.y = h/2;
+    group.add(top);
 
-      const doorGeometry = new THREE.BoxGeometry(l * 0.88, h * 0.83, 0.08);
-      const frontDoor = new THREE.Mesh(doorGeometry, steelMaterial);
-      frontDoor.position.set(0, 0, w/2 + 0.15);
-      group.add(frontDoor);
+    const bottom = new THREE.Mesh(
+      new THREE.BoxGeometry(l, wallThickness, w),
+      steelMaterial
+    );
+    bottom.position.y = -h/2;
+    group.add(bottom);
 
-      // Back door
-      const backDoorFrame = frontDoorFrame.clone();
-      backDoorFrame.position.set(0, 0, -w/2 - 0.1);
-      group.add(backDoorFrame);
+    // FRONT WALL (plain steel)
+    const frontWall = new THREE.Mesh(
+      new THREE.BoxGeometry(l, h, wallThickness),
+      steelMaterial
+    );
+    frontWall.position.z = w/2;
+    group.add(frontWall);
 
-      const backDoor = frontDoor.clone();
-      backDoor.position.set(0, 0, -w/2 - 0.15);
-      group.add(backDoor);
-    } else {
-      // Single door (front only)
-      const doorFrameGeometry = new THREE.BoxGeometry(l * 0.95, h * 0.9, 0.15);
-      const frontDoorFrame = new THREE.Mesh(doorFrameGeometry, orangeMaterial);
-      frontDoorFrame.position.set(0, 0, w/2 + 0.1);
-      group.add(frontDoorFrame);
+    // BACK WALL (plain steel)
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(l, h, wallThickness),
+      steelMaterial
+    );
+    backWall.position.z = -w/2;
+    group.add(backWall);
 
-      const doorGeometry = new THREE.BoxGeometry(l * 0.88, h * 0.83, 0.08);
-      const frontDoor = new THREE.Mesh(doorGeometry, steelMaterial);
-      frontDoor.position.set(0, 0, w/2 + 0.15);
-      group.add(frontDoor);
-    }
+    // DOUBLE DOORS (orange frames) - FRONT
+    const doorWidth = l * 0.45;
+    const doorHeight = h * 0.9;
+    
+    const frontLeftDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(doorWidth, doorHeight, 0.1),
+      orangeMaterial
+    );
+    frontLeftDoor.position.set(-doorWidth/2 - 0.05, 0, w/2 + 0.08);
+    group.add(frontLeftDoor);
 
-    // Burner tower (top or side)
-    if (config.burnerPosition === 'top' || !config.burnerPosition) {
-      // Top mounted
-      const towerGeometry = new THREE.BoxGeometry(1.2, 1.5, 1.2);
-      const tower = new THREE.Mesh(towerGeometry, steelMaterial);
-      tower.position.set(0, h/2 + 1, 0);
-      group.add(tower);
+    const frontRightDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(doorWidth, doorHeight, 0.1),
+      orangeMaterial
+    );
+    frontRightDoor.position.set(doorWidth/2 + 0.05, 0, w/2 + 0.08);
+    group.add(frontRightDoor);
 
-      // Orange vent ring at base
-      const towerVent = new THREE.Mesh(
-        new THREE.TorusGeometry(0.5, 0.05, 8, 16),
-        orangeMaterial
-      );
-      towerVent.position.set(0, h/2 + 0.2, 0);
-      towerVent.rotation.x = Math.PI / 2;
-      group.add(towerVent);
+    // DOUBLE DOORS - BACK
+    const backLeftDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(doorWidth, doorHeight, 0.1),
+      orangeMaterial
+    );
+    backLeftDoor.position.set(-doorWidth/2 - 0.05, 0, -w/2 - 0.08);
+    group.add(backLeftDoor);
 
-      // Burner (orange glow)
-      const burner = new THREE.Mesh(
-        new THREE.BoxGeometry(0.8, 0.5, 0.8),
-        new THREE.MeshStandardMaterial({
-          color: 0xFF6600,
-          emissive: 0xFF6600,
-          emissiveIntensity: 0.7
-        })
-      );
-      burner.position.set(0, h/2 + 0.4, 0);
-      group.add(burner);
-    } else {
-      // Side mounted
-      const towerGeometry = new THREE.BoxGeometry(1.2, h * 0.8, 1.5);
-      const tower = new THREE.Mesh(towerGeometry, steelMaterial);
-      tower.position.set(l/2 + 1, 0, 0);
-      group.add(tower);
+    const backRightDoor = new THREE.Mesh(
+      new THREE.BoxGeometry(doorWidth, doorHeight, 0.1),
+      orangeMaterial
+    );
+    backRightDoor.position.set(doorWidth/2 + 0.05, 0, -w/2 - 0.08);
+    group.add(backRightDoor);
 
-      const towerVent = new THREE.Mesh(
-        new THREE.TorusGeometry(0.4, 0.05, 8, 16),
-        orangeMaterial
-      );
-      towerVent.position.set(l/2 + 0.5, 0, 0);
-      towerVent.rotation.y = Math.PI / 2;
-      group.add(towerVent);
-    }
+    // BURNER TOWER SYSTEM (from sketch)
+    const exhaustPipe = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.25, 0.25, 3, 16),
+      steelMaterial
+    );
+    exhaustPipe.position.set(l/4, h/2 + 1.5, 0);
+    group.add(exhaustPipe);
 
-    // Conveyor tubes
+    // Square filter on top
+    const filter = new THREE.Mesh(
+      new THREE.BoxGeometry(0.7, 0.08, 0.7),
+      new THREE.MeshStandardMaterial({ color: 0x505050 })
+    );
+    filter.position.set(l/4, h/2 + 3.1, 0);
+    group.add(filter);
+
+    // Burner box with glow
+    const burner = new THREE.Mesh(
+      new THREE.BoxGeometry(0.6, 0.5, 0.6),
+      new THREE.MeshStandardMaterial({
+        color: 0xFF6600,
+        emissive: 0xFF6600,
+        emissiveIntensity: 0.5
+      })
+    );
+    burner.position.set(l/4, h/2 + 0.5, 0);
+    group.add(burner);
+
+    // Fan cylinder
+    const fan = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.35, 0.35, 0.3, 16),
+      new THREE.MeshStandardMaterial({ color: 0x606060 })
+    );
+    fan.position.set(l/4, h/2 + 1.2, 0);
+    group.add(fan);
+
+    // CONVEYOR TUBES
     const tubeCount = parseInt(config.conveyorTubes) || 0;
     if (tubeCount > 0) {
-      const tubeGeometry = new THREE.CylinderGeometry(0.15, 0.15, w + 2, 16);
+      const tubeRadius = 0.1;
       for (let i = 0; i < tubeCount; i++) {
-        const x = (i - (tubeCount - 1) / 2) * (l / (tubeCount + 1));
-        const tube = new THREE.Mesh(tubeGeometry, steelMaterial);
-        tube.position.set(x, h/2 + 0.5, 0);
+        const spacing = l / (tubeCount + 1);
+        const x = -l/2 + spacing * (i + 1);
+        
+        const tube = new THREE.Mesh(
+          new THREE.CylinderGeometry(tubeRadius, tubeRadius, w + 0.5, 16),
+          steelMaterial
+        );
+        tube.position.set(x, h/2 + 0.3, 0);
         tube.rotation.x = Math.PI / 2;
         group.add(tube);
-
+        
         // Orange seals at entry/exit
-        const sealGeometry = new THREE.TorusGeometry(0.18, 0.03, 8, 16);
+        const sealGeometry = new THREE.TorusGeometry(tubeRadius + 0.03, 0.015, 8, 16);
         const frontSeal = new THREE.Mesh(sealGeometry, orangeMaterial);
-        frontSeal.position.set(x, h/2 + 0.5, w/2 + 1);
+        frontSeal.position.set(x, h/2 + 0.3, w/2 + 0.25);
         group.add(frontSeal);
-
-        const backSeal = frontSeal.clone();
-        backSeal.position.set(x, h/2 + 0.5, -w/2 - 1);
+        
+        const backSeal = new THREE.Mesh(sealGeometry, orangeMaterial);
+        backSeal.position.set(x, h/2 + 0.3, -w/2 - 0.25);
         group.add(backSeal);
       }
     }
 
     // Floor
     const floor = new THREE.Mesh(
-      new THREE.BoxGeometry(l + 4, 0.2, w + 2),
+      new THREE.BoxGeometry(l + 1.5, 0.12, w + 1),
       new THREE.MeshStandardMaterial({
-        color: 0x333333,
-        metalness: 0.8,
-        roughness: 0.4
+        color: 0x2A2A2A,
+        metalness: 0.4,
+        roughness: 0.7
       })
     );
-    floor.position.set(0, -h/2 - 0.5, 0);
+    floor.position.y = -h/2 - 0.3;
     group.add(floor);
 
     scene.add(group);
@@ -326,7 +357,6 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
           className="bg-white border-4 border-black max-w-4xl w-full"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
           <div className="bg-black text-white p-4 flex justify-between items-center">
             <div>
               <h3 className="text-xl font-bold" style={{ fontFamily: "'Chivo', sans-serif" }}>
@@ -344,12 +374,10 @@ function Interactive3DConfigurator({ buildConfig, isOpen, onClose }) {
             </button>
           </div>
 
-          {/* Canvas */}
           <div className="bg-gradient-to-br from-gray-100 to-gray-200 p-4">
             <canvas ref={canvasRef} className="mx-auto border-2 border-black" />
           </div>
 
-          {/* Controls */}
           <div className="bg-gradient-to-br from-gray-200 to-gray-300 p-4 border-t-2 border-black">
             <div className="flex gap-3 justify-center flex-wrap">
               <button
