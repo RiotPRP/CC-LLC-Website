@@ -4,7 +4,7 @@ import { Play } from 'lucide-react';
 
 function VideoDemo() {
   return (
-    <section className="py-20 px-8 metal-texture">
+    <section className="py-20 px-8 metal-texture relative z-10">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -29,45 +29,33 @@ function VideoDemo() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="section-border bg-black p-4"
+          className="section-border bg-black p-6 mb-8"
         >
-          {/* Video placeholder with industrial aesthetic */}
+          {/* Video placeholder */}
           <div className="relative aspect-video bg-gradient-to-br from-gray-800 to-gray-900">
-            {/* Placeholder for actual video */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="text-center">
-                <Play className="w-24 h-24 mx-auto mb-4" style={{ color: "#FF6600" }} />
-                <h3 className="text-2xl font-bold text-white mb-2" style={{ fontFamily: "'Chivo', sans-serif" }}>
-                  Custom Build Demo Video
-                </h3>
-                <p className="text-white/70 mb-6">Full walkthrough of features and capabilities</p>
-                
-                {/* Video embed placeholder - replace with actual video URL */}
-                <div className="bg-white/10 border-2 border-[#FF6600] p-6 max-w-2xl mx-auto">
-                  <p className="text-white/90 text-sm mb-4">
-                    <strong style={{ color: "#FF6600" }}>Video Content:</strong>
-                  </p>
-                  <ul className="text-left text-white/80 text-sm space-y-2">
-                    <li>• Complete oven assembly process</li>
-                    <li>• High-density plenum system demonstration</li>
-                    <li>• Burner and fan operation</li>
-                    <li>• Temperature uniformity testing</li>
-                    <li>• Conveyor integration examples</li>
-                    <li>• Real customer installations</li>
-                    <li>• Efficiency features in action</li>
-                  </ul>
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-8">
+              <Play className="w-20 h-20 mb-6 cursor-pointer hover:scale-110 transition-transform" style={{ color: "#FF6600" }} />
+              <h3 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: "'Chivo', sans-serif" }}>
+                Custom Build Demo Video
+              </h3>
+              <p className="text-white/70 mb-6 text-center max-w-xl">
+                Full walkthrough of features and capabilities - Coming Soon
+              </p>
+              
+              <div className="bg-black/60 border-2 border-[#FF6600] p-6 max-w-2xl w-full">
+                <p className="text-white font-bold mb-4" style={{ color: "#FF6600" }}>
+                  Video Content Preview:
+                </p>
+                <div className="grid md:grid-cols-2 gap-x-6 gap-y-2 text-left">
+                  <p className="text-white/90 text-sm">• Complete assembly process</p>
+                  <p className="text-white/90 text-sm">• Burner & fan operation</p>
+                  <p className="text-white/90 text-sm">• Plenum system demo</p>
+                  <p className="text-white/90 text-sm">• Temperature testing</p>
+                  <p className="text-white/90 text-sm">• Conveyor integration</p>
+                  <p className="text-white/90 text-sm">• Customer installations</p>
                 </div>
               </div>
             </div>
-
-            {/* When you have actual video, replace above with: */}
-            {/* <iframe
-              className="w-full h-full"
-              src="YOUR_VIDEO_URL"
-              title="Custom Oven Demo"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            /> */}
           </div>
         </motion.div>
 

@@ -23,6 +23,7 @@ function CustomBuildTool() {
     doorConfig: 'double',
     conveyorTubes: '0',
     fuelType: 'natural-gas',
+    steelGauge: '18',
     additionalFeatures: []
   });
 
@@ -232,6 +233,39 @@ function CustomBuildTool() {
                   <option value="propane">Propane (LP)</option>
                 </select>
               </div>
+
+              {/* Steel Gauge */}
+              <div>
+                <label className="spec-label mb-3 block flex items-center gap-2">
+                  <Wrench className="w-4 h-4" />
+                  Steel Gauge (Wall Thickness)
+                </label>
+                <select
+                  value={buildConfig.steelGauge}
+                  onChange={(e) => setBuildConfig({...buildConfig, steelGauge: e.target.value})}
+                  className="w-full bg-white border-2 border-black p-3 font-semibold"
+                  data-testid="steel-gauge-select"
+                >
+                  <option value="18">18-Gauge (Standard - 0.048")</option>
+                  <option value="12">12-Gauge (Heavy Duty - 0.105")</option>
+                </select>
+                <p className="text-xs mt-2 font-semibold" style={{ color: "#000000" }}>
+                  12-gauge provides extra durability for high-volume operations
+                </p>
+              </div>
+
+              {/* Door Configuration Info */}
+              {parseInt(buildConfig.conveyorTubes) > 3 || (parseInt(buildConfig.conveyorTubes) === 3 && parseFloat(buildConfig.width) > 20) ? (
+                <div className="bg-[#FF6600]/10 border-2 border-[#FF6600] p-4">
+                  <p className="text-sm font-bold" style={{ color: "#FF6600" }}>
+                    ⚠ DOOR CONFIGURATION NOTICE
+                  </p>
+                  <p className="text-xs mt-2 font-semibold" style={{ color: "#000000" }}>
+                    With {buildConfig.conveyorTubes} conveyor tubes in a {buildConfig.width}' wide oven, 
+                    front and back will have 3 separate door sections for tube pass-through instead of standard double doors.
+                  </p>
+                </div>
+              ) : null}
 
               <div className="pt-4 border-t-2 border-black">
                 <button

@@ -11,32 +11,32 @@ function OvenGallery() {
     {
       url: 'https://customer-assets.emergentagent.com/job_thermal-engineering/artifacts/iv3e77d1_1000009983.jpg',
       title: 'Honeycomb Plenum Detail',
-      description: 'High-density membrane with 2-inch spacing'
+      description: 'High-density membrane with 2-inch spacing - actual photo'
     },
     {
-      url: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800',
+      url: 'https://static.prod-images.emergentagent.com/jobs/00823ec4-a60a-4f85-b742-c57a81742ea0/images/1123e4b4c8fa7efed4d6a220b35273fd1d351ffd79e945e6d26eaca12080f534.png',
       title: 'Front View - Double Doors',
-      description: 'Orange frame with brushed steel finish'
+      description: 'Orange safety doors with brushed steel body'
     },
     {
-      url: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800',
-      title: 'Side Profile',
-      description: 'Dual plenum boxes with vent integration'
+      url: 'https://static.prod-images.emergentagent.com/jobs/00823ec4-a60a-4f85-b742-c57a81742ea0/images/ca5f08110496b03b49157f0a3cfed507671bb52ba4872244483dc05df1a45c7f.png',
+      title: 'Left Side - Plenum Wall',
+      description: 'Honeycomb vents with orange intake at top center'
     },
     {
-      url: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800',
-      title: 'Top View - Burner Tower',
-      description: 'Top-mounted burner with filter system'
+      url: 'https://static.prod-images.emergentagent.com/jobs/00823ec4-a60a-4f85-b742-c57a81742ea0/images/58ad22f538196e559ad8cb44196229853e558b8161002305bc6a389636f62780.png',
+      title: 'Right Side - Plenum Wall',
+      description: 'Mirror honeycomb pattern, no intake vent'
     },
     {
-      url: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800',
-      title: 'Interior View',
-      description: '12-gauge industrial floor with thermal uniformity'
+      url: 'https://static.prod-images.emergentagent.com/jobs/00823ec4-a60a-4f85-b742-c57a81742ea0/images/913b156f21f8395ae3563e17fbe3a6fcfbaf41d36ab1ffda8eb13ad59d1292ac.png',
+      title: 'Top View - Burner System',
+      description: 'Exhaust tower, filter, burner, and conveyor tubes'
     },
     {
-      url: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800',
-      title: 'Conveyor Integration',
-      description: 'Overhead tubes with high-temp silicone seals'
+      url: 'https://customer-assets.emergentagent.com/job_thermal-engineering/artifacts/b5iad6h1_1000009985.png',
+      title: 'System Diagram',
+      description: 'Complete burner and recirculation system layout'
     }
   ];
 
@@ -49,7 +49,7 @@ function OvenGallery() {
   };
 
   return (
-    <section className="py-20 px-8 brushed-steel">
+    <section className="py-20 px-8 brushed-steel relative z-10">
       <div className="container mx-auto max-w-7xl">
         <motion.h2
           initial={{ opacity: 0 }}
