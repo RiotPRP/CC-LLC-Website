@@ -124,6 +124,7 @@ img {
   letter-spacing: 2px;
   cursor: pointer;
   transition: all 0.3s ease;
+  margin-left: 0;
 }
 
 .logo-consummate {
@@ -300,6 +301,7 @@ img {
   z-index: 2;
   max-width: 1000px;
   text-align: left;
+  margin-left: 0;
 }
 
 .hero-label {
@@ -415,9 +417,10 @@ img {
 
 .mission-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-lg);
   margin-bottom: var(--space-xl);
+  max-width: 900px;
 }
 
 .mission-subtitle {
@@ -1476,9 +1479,21 @@ img {
 
 .footer-content {
   padding: var(--space-xxl) 7.6923%;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.footer-single-column {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-xl);
+  max-width: 900px;
+}
+
+.footer-nav-section,
+.footer-services-section,
+.footer-contact-section {
+  margin-top: var(--space-md);
 }
 
 .footer-section {
