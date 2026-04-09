@@ -27,7 +27,7 @@ const Services = () => {
           </h1>
           <p className="page-hero-subtitle">
             From workflow analysis to 24/7 emergency support, we provide the strategic intelligence 
-            and technical expertise to transform your manufacturing operation.
+            and technical expertise to transform your finishing operation.
           </p>
         </div>
       </section>
@@ -137,7 +137,7 @@ const Services = () => {
             <h4 className="partnership-title">Powered by Strategic Partnership</h4>
             <p className="partnership-text">
               Physical solutions designed and built in collaboration with <strong className="text-brand">Rohner 
-              in Vancouver, WA</strong>—combining our process expertise with their manufacturing precision.
+              in Vancouver, WA</strong>—combining our process expertise with their precision fabrication.
             </p>
           </div>
         </div>

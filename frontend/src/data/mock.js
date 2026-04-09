@@ -208,7 +208,7 @@ export const services = [
   {
     id: 2,
     title: "Custom Equipment Engineering",
-    description: "Design and fabrication of powder coating booths, high-efficiency ovens, and advanced parts washing systems. Every component is engineered to fit your specific workflow requirements.",
+    description: "Design and engineering of powder coating booths, high-efficiency ovens, and advanced parts washing systems. Every component is engineered to fit your specific workflow requirements.",
     icon: "Cog"
   },
   {

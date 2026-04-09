@@ -19,7 +19,7 @@ const Home = () => {
           </h1>
           <p className="hero-subtitle">
             Bridging the gap between the outdated, high-VOC past and a clean, efficient, 
-            and data-driven manufacturing powerhouse.
+            and data-driven metal finishing powerhouse.
           </p>
           <div className="hero-cta-group">
             <Link to="/contact">
@@ -49,8 +49,8 @@ const Home = () => {
             <h3 className="mission-subtitle">Full-Spectrum Industrial Solutions</h3>
             <p className="mission-text">
               Consummate Consulting is a high-level industrial consultancy based in the Pacific Northwest, 
-              specializing in the optimization of powder coating and metal fabrication operations. We provide 
-              a "full-spectrum" solution for manufacturing shops, ranging from expert site workflow design and 
+              specializing in the optimization of powder coating and metal finishing operations. We provide 
+              a "full-spectrum" solution for finishing shops, ranging from expert site workflow design and 
               quality control implementation to custom engineering of equipment.
             </p>
             <p className="mission-text">
@@ -86,7 +86,7 @@ const Home = () => {
             <p className="moat-text">
               By combining elite process analysis, our ability to see the whole picture, and our innovative and 
               custom strategies, we build a <strong>"moat"</strong> that resellers cannot match. We aren't just 
-              consultants; we are the architects of the next generation of American manufacturing.
+              consultants; we are the architects of the next generation of American metal finishing.
             </p>
           </div>
         </div>
@@ -216,7 +216,7 @@ const Home = () => {
           <h2 className="final-cta-title">Ready to Future-Proof Your Operation?</h2>
           <p className="final-cta-text">
             Schedule a free consultation to discuss your specific needs and discover how Consummate Consulting 
-            can transform your manufacturing operation.
+            can transform your finishing operation.
           </p>
           <div className="final-cta-buttons">
             <Link to="/contact">

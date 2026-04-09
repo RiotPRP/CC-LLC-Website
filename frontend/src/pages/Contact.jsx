@@ -57,7 +57,7 @@ const Contact = () => {
           </h1>
           <p className="page-hero-subtitle">
             Schedule a free consultation to discuss your specific challenges and discover how we can 
-            help you optimize, modernize, and future-proof your manufacturing operation.
+            help you optimize, modernize, and future-proof your finishing operation.
           </p>
         </div>
       </section>

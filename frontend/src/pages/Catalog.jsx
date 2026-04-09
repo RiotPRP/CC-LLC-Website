@@ -136,7 +136,7 @@ const Catalog = () => {
             <p className="partnership-text">
               All physical solutions are designed in-house and fabricated through our strategic partnership 
               with <strong className="text-brand">Rohner in Vancouver, WA</strong>. This collaboration combines 
-              our process engineering expertise with their manufacturing precision to deliver systems that exceed 
+              our process engineering expertise with their precision fabrication to deliver systems that exceed 
               industry standards.
             </p>
           </div>
