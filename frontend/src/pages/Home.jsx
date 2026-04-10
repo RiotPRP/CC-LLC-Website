@@ -176,37 +176,39 @@ const Home = () => {
 
       {/* Quick Links to Other Sections */}
       <section className="quick-links-section">
-        <div className="quick-link-card">
-          <div className="quick-link-number">02</div>
-          <h3 className="quick-link-title">Custom Engineering</h3>
-          <p className="quick-link-description">
-            Explore our catalog of high-efficiency ovens, coating booths, and parts washing systems.
-          </p>
-          <Link to="/catalog" className="quick-link-arrow">
-            <ArrowRight size={24} />
-          </Link>
-        </div>
+        <div className="quick-links-wrapper">
+          <div className="quick-link-card">
+            <div className="quick-link-number">02</div>
+            <h3 className="quick-link-title">Custom Engineering</h3>
+            <p className="quick-link-description">
+              Explore our catalog of high-efficiency ovens, coating booths, and parts washing systems.
+            </p>
+            <Link to="/catalog" className="quick-link-arrow">
+              <ArrowRight size={24} />
+            </Link>
+          </div>
 
-        <div className="quick-link-card">
-          <div className="quick-link-number">03</div>
-          <h3 className="quick-link-title">Elite Intelligence</h3>
-          <p className="quick-link-description">
-            Discover our full-spectrum optimization services and training programs.
-          </p>
-          <Link to="/services" className="quick-link-arrow">
-            <ArrowRight size={24} />
-          </Link>
-        </div>
+          <div className="quick-link-card">
+            <div className="quick-link-number">03</div>
+            <h3 className="quick-link-title">Elite Intelligence</h3>
+            <p className="quick-link-description">
+              Discover our full-spectrum optimization services and training programs.
+            </p>
+            <Link to="/services" className="quick-link-arrow">
+              <ArrowRight size={24} />
+            </Link>
+          </div>
 
-        <div className="quick-link-card">
-          <div className="quick-link-number">04</div>
-          <h3 className="quick-link-title">Sentinel Support</h3>
-          <p className="quick-link-description">
-            Learn about our 3-tier support system designed to protect your operations 24/7.
-          </p>
-          <Link to="/services#support" className="quick-link-arrow">
-            <ArrowRight size={24} />
-          </Link>
+          <div className="quick-link-card">
+            <div className="quick-link-number">04</div>
+            <h3 className="quick-link-title">Sentinel Support</h3>
+            <p className="quick-link-description">
+              Learn about our 3-tier support system designed to protect your operations 24/7.
+            </p>
+            <Link to="/services#support" className="quick-link-arrow">
+              <ArrowRight size={24} />
+            </Link>
+          </div>
         </div>
       </section>
 
