@@ -1,11 +1,14 @@
 .App {
   min-height: 100vh;
-  background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 50%, #C0C0C0 100%);
+  background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 100%);
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .brushed-steel {
   background: linear-gradient(135deg, #B8B8B8 0%, #D8D8D8 25%, #C8C8C8 50%, #D8D8D8 75%, #B8B8B8 100%);
   position: relative;
+  overflow: hidden;
 }
 
 .brushed-steel::before {
@@ -23,6 +26,7 @@
     rgba(255, 255, 255, 0.03) 4px
   );
   pointer-events: none;
+  z-index: 0;
 }
 
 .section-border {
@@ -119,6 +123,7 @@ a[style*="position: fixed"] {
 .metal-texture {
   background: linear-gradient(135deg, #B8B8B8 0%, #D8D8D8 25%, #C8C8C8 50%, #D8D8D8 75%, #B8B8B8 100%);
   position: relative;
+  overflow: hidden;
 }
 
 .metal-texture::after {
@@ -136,4 +141,12 @@ a[style*="position: fixed"] {
     rgba(255, 255, 255, 0.05) 2px
   );
   pointer-events: none;
+  z-index: 0;
+}
+
+/* All section content sits above pseudo-element textures */
+.brushed-steel > *,
+.metal-texture > * {
+  position: relative;
+  z-index: 1;
 }

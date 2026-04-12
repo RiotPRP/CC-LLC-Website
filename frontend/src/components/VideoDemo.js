@@ -60,13 +60,8 @@ function VideoDemo() {
         </motion.div>
 
         {/* Key Features Grid */}
-        <div className="grid md:grid-cols-3 gap-6 mt-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="section-border bg-white p-6 text-center"
-          >
+        <div className="grid md:grid-cols-3 gap-6 mt-8 pb-4">
+          <div className="section-border bg-white p-6 text-center">
             <div className="text-4xl font-bold mb-2" style={{ color: "#FF6600" }}>
               98%
             </div>
@@ -76,14 +71,9 @@ function VideoDemo() {
             <p className="text-xs mt-2" style={{ color: "#000000" }}>
               With catalytic burner upgrade
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="section-border bg-white p-6 text-center"
-          >
+          <div className="section-border bg-white p-6 text-center">
             <div className="text-4xl font-bold mb-2" style={{ color: "#FF6600" }}>
               40%
             </div>
@@ -93,14 +83,9 @@ function VideoDemo() {
             <p className="text-xs mt-2" style={{ color: "#000000" }}>
               Triple-layer insulation system
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="section-border bg-white p-6 text-center"
-          >
+          <div className="section-border bg-white p-6 text-center">
             <div className="text-4xl font-bold mb-2" style={{ color: "#FF6600" }}>
               0
             </div>
@@ -110,7 +95,7 @@ function VideoDemo() {
             <p className="text-xs mt-2" style={{ color: "#000000" }}>
               Total thermal uniformity guaranteed
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

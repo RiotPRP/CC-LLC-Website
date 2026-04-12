@@ -11,6 +11,12 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 50%, #C0C0C0 100%);
     color: #000000;
+    overflow-x: hidden;
+}
+
+html {
+    overflow-x: hidden;
+    width: 100%;
 }
 
 code {
