@@ -1,0 +1,63 @@
+============================================
+CONSUMMATE CONSULTING - NETLIFY DEPLOYMENT
+============================================
+
+STEP 1: DOWNLOAD YOUR WEBSITE FILES
+------------------------------------
+Download URL: http://tmpfiles.org/dl/33224129/consummate-netlify.zip
+
+• Click the link above (works on phone or computer)
+• File size: 488KB
+• This is your complete Netlify-ready build
+• Link expires in 2 days
+
+
+STEP 2: DEPLOY TO NETLIFY
+--------------------------
+Option A - Drag & Drop (Easiest):
+1. Go to https://app.netlify.com/drop
+2. Extract the ZIP file you downloaded
+3. Drag the "build" folder onto the Netlify drop zone
+4. Done! Netlify will give you a URL instantly
+
+Option B - Full Netlify Account:
+1. Sign up at netlify.com (free)
+2. Click "Add new site" → "Deploy manually"
+3. Extract the ZIP and drag the "build" folder
+4. Configure your custom domain (consummatepdx.com)
+
+
+STEP 3: CONNECT YOUR GODADDY DOMAIN
+------------------------------------
+In Netlify:
+1. Go to Site settings → Domain management
+2. Click "Add custom domain"
+3. Enter: consummatepdx.com
+4. Netlify will show you DNS settings
+
+In GoDaddy:
+1. Go to your domain's DNS settings
+2. Add these records (Netlify will provide exact values):
+   - Type: A Record
+   - Name: @
+   - Value: (Netlify's IP)
+   
+   - Type: CNAME
+   - Name: www
+   - Value: (your-site).netlify.app
+
+
+YOUR WEBSITE DETAILS:
+---------------------
+• Safety Orange: #ff9f00
+• Carbon Black: #121212
+• Tagline: "Architects of the Next Generation of American Metal Finishing"
+• Pages: Home, Services, Catalog, Contact
+
+
+NEED HELP?
+----------
+If the download link doesn't work or expires, just let me know
+and I'll generate a new one immediately.
+
+Good luck launching your business! 🚀
