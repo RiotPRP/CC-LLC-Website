@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consummate Consulting | Architects of Metal Finishing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CONSUMMATE CONSULTING - SINGLE PAGE VERSION */
+        :root {
+            --carbon-black: #000000;
+            --slate-dark: #121212;
+            --slate-medium: #1a1a1a;
+            --steel-light: #e0e0e0;
+            --steel-medium: #c0c0c0;
+            --steel-dark: #4d4d4d;
+            --safety-orange: #ff9f00;
+            --safety-orange-hover: #ffb400;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 60px;
+            --space-xxl: 100px;
+            --nav-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--carbon-black);
+            color: var(--steel-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.2;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7.6923%;
+        }
+
+        .navbar-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo-consummate {
+            color: var(--safety-orange);
+        }
+
+        .logo-consulting {
+            color: #ffffff;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .navbar-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--steel-dark);
+            transition: color 0.3s ease;
+        }
+
+        .navbar-link:hover {
+            color: var(--steel-light);
+        }
+
+        .navbar-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-phone:hover {
+            background: var(--safety-orange);
+            color: var(--carbon-black);
+            border-color: var(--safety-orange);
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: var(--safety-orange);
+            color: var(--carbon-black);
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background: var(--safety-orange-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--steel-light);
+            border: 1px solid var(--border-medium);
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            color: var(--carbon-black);
+            border-color: #ffffff;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xxl) 7.6923%;
+            margin-top: var(--nav-height);
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--safety-orange);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            letter-spacing: -1px;
+        }
+
+        .text-brand {
+            color: var(--safety-orange);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--steel-medium);
+            margin-bottom: var(--space-lg);
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: var(--space-xxl) 0;
+        }
+
+        .section-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 7.6923%;
+        }
+
+        .section-container-wide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 7.6923%;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--safety-orange);
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--steel-medium);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+        }
+
+        /* MISSION SECTION */
+        #mission {
+            background: var(--slate-dark);
+        }
+
+        .mission-text {
+            font-size: 1.05rem;
+            color: var(--steel-medium);
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+
+        .moat-callout {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: var(--carbon-black);
+            border: 2px solid var(--safety-orange);
+            margin-top: var(--space-xl);
+        }
+
+        .moat-title {
+            font-size: 1.3rem;
+            color: var(--safety-orange);
+            margin-bottom: var(--space-sm);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .moat-text {
+            font-size: 1.1rem;
+            color: var(--steel-light);
+            line-height: 1.7;
+        }
+
+        /* COMPLIANCE TIMELINE */
+        #compliance {
+            background: var(--slate-medium);
+        }
+
+        .timeline-container {
+            display: grid;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: var(--space-lg);
+            padding: var(--space-lg);
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--border-medium);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-critical {
+            border-left-color: var(--safety-orange);
+            background: rgba(255, 159, 0, 0.05);
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--safety-orange);
+            min-width: 100px;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--steel-light);
+        }
+
+        .timeline-description {
+            color: var(--steel-medium);
+            line-height: 1.6;
+        }
+
+        /* VALUE CARDS */
+        #values {
+            background: var(--carbon-black);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .value-card {
+            padding: var(--space-lg);
+            background: var(--slate-dark);
+            border-left: 3px solid var(--safety-orange);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: var(--slate-medium);
+            transform: translateY(-5px);
+        }
+
+        .value-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+            color: var(--steel-light);
+        }
+
+        .value-description {
+            color: var(--steel-medium);
+            line-height: 1.7;
+        }
+
+        /* SERVICES */
+        #services {
+            background: var(--slate-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .service-card {
+            padding: var(--space-lg);
+            background: var(--carbon-black);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--safety-orange);
+            transform: translateY(-5px);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin: var(--space-md) 0;
+            color: var(--steel-light);
+        }
+
+        .service-description {
+            color: var(--steel-medium);
+            line-height: 1.7;
+        }
+
+        /* CATALOG */
+        #catalog {
+            background: var(--carbon-black);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .catalog-card {
+            padding: var(--space-xl);
+            background: var(--slate-dark);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .catalog-title {
+            font-size: 1.8rem;
+            margin-bottom: var(--space-md);
+            color: var(--safety-orange);
+        }
+
+        .catalog-list {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-md) 0;
+        }
+
+        .catalog-list li {
+            padding: 8px 0;
+            padding-left: var(--space-md);
+            color: var(--steel-medium);
+            position: relative;
+        }
+
+        .catalog-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--safety-orange);
+            font-weight: bold;
+        }
+
+        /* CONTACT FORM */
+        #contact {
+            background: var(--slate-dark);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: var(--space-xxl);
+        }
+
+        .contact-method {
+            margin-bottom: var(--space-lg);
+        }
+
+        .contact-method-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--steel-light);
+        }
+
+        .contact-method-link {
+            color: var(--safety-orange);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--steel-light);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: var(--slate-medium);
+            border: 1px solid var(--border-medium);
+            color: var(--steel-light);
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-family: var(--font-main);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--safety-orange);
+            outline: none;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--carbon-black);
+            border-top: 1px solid var(--border-subtle);
+            padding: var(--space-xxl) 0 var(--space-lg);
+        }
+
+        .footer-section {
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            color: var(--steel-light);
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .footer-link {
+            color: var(--steel-dark);
+            font-size: 0.9rem;
+            display: block;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--safety-orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: var(--space-lg);
+            margin-top: var(--space-lg);
+            text-align: center;
+            color: var(--steel-dark);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .value-grid,
+            .services-grid,
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <span class="logo-consummate">CONSUMMATE</span>
+            <span class="logo-consulting">CONSULTING</span>
+        </div>
+        <div class="navbar-links">
+            <a href="#home" class="navbar-link">Home</a>
+            <a href="#services" class="navbar-link">Services</a>
+            <a href="#catalog" class="navbar-link">Catalog</a>
+            <a href="#contact" class="navbar-link">Contact</a>
+        </div>
+        <a href="tel:971-337-7796" class="navbar-phone">
+            📞 (971) 337-7796
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-label">01 // STRATEGIC MISSION</div>
+            <h1 class="hero-title">
+                The Architects of<br>
+                <span class="text-brand">Next-Generation</span><br>
+                American Metal Finishing
+            </h1>
+            <p class="hero-subtitle">
+                Bridging the gap between the outdated, high-VOC past and a clean, efficient, 
+                and data-driven metal finishing powerhouse.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#contact" class="btn-primary">
+                    Schedule Consultation →
+                </a>
+                <a href="#services" class="btn-secondary">
+                    Explore Solutions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission">
+        <div class="section-container">
+            <div class="section-label">THE CONSUMMATE ADVANTAGE</div>
+            <h2 class="section-title">Precision Engineering<br>Meets Strategic Intelligence</h2>
+            
+            <p class="mission-text">
+                Consummate Consulting is a high-level industrial consultancy based in the Pacific Northwest, 
+                specializing in the optimization of powder coating and metal finishing operations. We provide 
+                a "full-spectrum" solution for finishing shops, ranging from expert site workflow design and 
+                quality control implementation to custom engineering of equipment.
+            </p>
+            <p class="mission-text">
+                By leveraging data collection and process analysis, we identify hidden inefficiencies in a shop's 
+                production line, showing owners exactly where to focus their capital to maximize productivity and 
+                reduce costly downtime.
+            </p>
+            <p class="mission-text">
+                Our physical solutions are powered by a strategic partnership with <strong style="color: var(--safety-orange)">Rohner 
+                in Vancouver, WA</strong>, allowing us to design and build large-scale equipment including powder coating 
+                booths, high-efficiency ovens, and advanced parts washing systems.
+            </p>
+
+            <div class="moat-callout">
+                <div>
+                    <h4 class="moat-title">THE COMPETITIVE MOAT</h4>
+                    <p class="moat-text">
+                        By combining elite process analysis, our ability to see the whole picture, and our innovative and 
+                        custom strategies, we build a <strong>"moat"</strong> that resellers cannot match. We aren't just 
+                        consultants; we are the architects of the next generation of American metal finishing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section id="compliance">
+        <div class="section-container">
+            <div class="section-label">THE REGULATORY SHIFT</div>
+            <h2 class="section-title">The 2027 Pivot:<br>Why Timing is Everything</h2>
+            <p class="section-description">
+                The EPA and OSHA are aggressively moving to ban traditional liquid coatings that contain Volatile 
+                Organic Compounds (VOCs). With compliance deadlines extending into January 2027, thousands of 
+                traditional painting operations in the United States are facing a <strong>"forced pivot."</strong>
+            </p>
+
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div>
+                        <h4 class="timeline-title">Current State</h4>
+                        <p class="timeline-description">
+                            EPA begins enforcement of VOC restrictions on aerosol coatings. Early adopters gain competitive advantage.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2026</div>
+                    <div>
+                        <h4 class="timeline-title">Transition Period</h4>
+                        <p class="timeline-description">
+                            Major manufacturers announce phase-out of high-VOC products. Supply chain disruptions begin for liquid coating materials.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-critical">
+                    <div class="timeline-year">2027</div>
+                    <div>
+                        <h4 class="timeline-title">Compliance Deadline</h4>
+                        <p class="timeline-description">
+                            Full enforcement of VOC bans on solvent-based coatings. Non-compliant operations face penalties and market exclusion.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2028+</div>
+                    <div>
+                        <h4 class="timeline-title">Post-Transition Market</h4>
+                        <p class="timeline-description">
+                            Powder coating becomes industry standard. Shops that transitioned early dominate market share.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-xl);">
+                <a href="#contact" class="btn-primary">
+                    Start Your Transition Plan →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section id="values">
+        <div class="section-container-wide">
+            <div class="section-label">WHAT SETS US APART</div>
+            <h2 class="section-title">Solving the Crisis<br>While Protecting Your Future</h2>
+
+            <div class="value-grid">
+                <div class="value-card">
+                    <h3 class="value-title">Innovative & Exclusive Solutions</h3>
+                    <p class="value-description">
+                        Our analytical approach identifies root causes, not just symptoms. We provide data-driven solutions 
+                        that create measurable ROI and long-term competitive advantages.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <h3 class="value-title">Elite Process Architecture</h3>
+                    <p class="value-description">
+                        We design complete production ecosystems—from material flow to quality control—ensuring every element 
+                        works in perfect harmony for maximum efficiency.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <h3 class="value-title">24/7 Expert Access</h3>
+                    <p class="value-description">
+                        Our tiered support subscriptions mean you're never alone when emergencies strike. From process advice 
+                        to on-site corrections, we protect your uptime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-container-wide">
+            <div class="section-label">03 // ELITE INTELLIGENCE</div>
+            <h2 class="section-title">Comprehensive<br>Consulting Services</h2>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 class="service-title">Full-Spectrum Workflow Optimization</h3>
+                    <p class="service-description">
+                        We leverage data collection and process analysis to identify hidden inefficiencies in your production line, 
+                        showing you exactly where to focus capital to maximize productivity and reduce costly downtime.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-title">Custom Equipment Engineering</h3>
+                    <p class="service-description">
+                        Design and engineering of powder coating booths, high-efficiency ovens, and advanced parts washing systems. 
+                        Every component is engineered to fit your specific workflow requirements.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-title">Quality Control Implementation</h3>
+                    <p class="service-description">
+                        Establish measurement protocols, defect tracking systems, and operator training programs to ensure consistent, 
+                        high-quality output that meets or exceeds industry standards.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-title">VOC Compliance Transition</h3>
+                    <p class="service-description">
+                        Strategic planning and execution for shops converting from liquid coatings to powder coating systems. 
+                        We navigate EPA and OSHA requirements to ensure you meet 2027 deadlines.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-title">Custom Parts Racking Design</h3>
+                    <p class="service-description">
+                        Innovative racking solutions that maximize oven capacity, ensure proper grounding, and facilitate efficient 
+                        material flow through your entire coating process.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <h3 class="service-title">Operational Training Programs</h3>
+                    <p class="service-description">
+                        Staff investment programs covering quality control techniques, racking efficiency, equipment maintenance, 
+                        and leadership development for your production teams.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog">
+        <div class="section-container-wide">
+            <div class="section-label">02 // CUSTOM ENGINEERING</div>
+            <h2 class="section-title">Flagship Equipment<br><span class="text-brand">Coming Soon</span></h2>
+            <p class="section-description">
+                We're finalizing the specifications for our flagship powder coating oven and booth designs. 
+                Each system will be custom-built to meet your shop's exact requirements.
+            </p>
+
+            <div class="catalog-grid">
+                <div class="catalog-card">
+                    <h3 class="catalog-title">Flagship Powder Coating Oven</h3>
+                    <p class="value-description" style="margin-bottom: var(--space-md);">
+                        High-efficiency batch and conveyor ovens designed to your specifications. 
+                        Custom chamber sizes, multiple heat source options, and precision temperature control.
+                    </p>
+                    <h4 style="color: var(--safety-orange); margin-bottom: var(--space-sm);">General Capabilities:</h4>
+                    <ul class="catalog-list">
+                        <li>Custom chamber dimensions to fit your parts</li>
+                        <li>Temperature range: 200°F - 500°F</li>
+                        <li>Natural gas or electric heating</li>
+                        <li>PLC controls with programmable profiles</li>
+                        <li>Energy-efficient insulation systems</li>
+                    </ul>
+                </div>
+
+                <div class="catalog-card">
+                    <h3 class="catalog-title">Flagship Powder Coating Booth</h3>
+                    <p class="value-description" style="margin-bottom: var(--space-md);">
+                        Advanced application booths with optimal airflow, powder recovery, and ergonomic design. 
+                        Built to maximize efficiency and minimize material waste. All booths come equipped with variable 
+                        speed drives on fans for precise airflow control.
+                    </p>
+                    <h4 style="color: var(--safety-orange); margin-bottom: var(--space-sm);">General Capabilities:</h4>
+                    <ul class="catalog-list">
+                        <li>Custom booth dimensions for your workflow</li>
+                        <li>Optimal face velocity (100-150 FPM)</li>
+                        <li>Variable speed drive fans for precise control</li>
+                        <li>Cartridge or cyclone powder recovery</li>
+                        <li>Class I Div. II certified lighting</li>
+                        <li>Up to 95% powder reclaim capability</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-xl); padding: var(--space-lg); background: var(--slate-medium); border: 2px solid var(--safety-orange);">
+                <p style="font-size: 1.1rem; margin-bottom: var(--space-md);">
+                    Interested in learning more about our custom equipment solutions? Contact us to discuss your specific needs 
+                    and get early access to our flagship designs.
+                </p>
+                <a href="#contact" class="btn-primary">
+                    Schedule Consultation →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-container-wide">
+            <div class="section-label">DIRECT COMMAND LINE</div>
+            <h2 class="section-title">Let's Transform<br><span class="text-brand">Your Operation</span></h2>
+
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-method">
+                        <h4 class="contact-method-title">Phone</h4>
+                        <a href="tel:971-337-7796" class="contact-method-link">(971) 337-7796</a>
+                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Available 24/7 for support tier clients</p>
+                    </div>
+
+                    <div class="contact-method">
+                        <h4 class="contact-method-title">Email</h4>
+                        <a href="mailto:sean@consummate-consulting.com" class="contact-method-link">sean@consummate-consulting.com</a>
+                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Response within 24 hours</p>
+                    </div>
+
+                    <div class="contact-method">
+                        <h4 class="contact-method-title">Location</h4>
+                        <p class="value-description">Pacific Northwest</p>
+                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Serving the Pacific Northwest and beyond</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: var(--space-md);">Request a Consultation</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" class="form-textarea" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">
+                            Send Message →
+                        </button>
+
+                        <p style="font-size: 0.85rem; color: var(--steel-dark); margin-top: var(--space-sm); text-align: center;">
+                            * Required fields. Your information is confidential.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-section">
+                <div class="navbar-logo" style="margin-bottom: var(--space-md);">
+                    <span class="logo-consummate">CONSUMMATE</span>
+                    <span class="logo-consulting">CONSULTING</span>
+                </div>
+                <p style="color: var(--steel-medium); margin-bottom: var(--space-sm);">
+                    Architects of Next-Generation American Metal Finishing
+                </p>
+                <p style="color: var(--steel-dark);">📍 Pacific Northwest</p>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-title">Navigation</h4>
+                <a href="#home" class="footer-link">Home</a>
+                <a href="#services" class="footer-link">Services</a>
+                <a href="#catalog" class="footer-link">Catalog</a>
+                <a href="#contact" class="footer-link">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-title">Core Services</h4>
+                <p class="footer-link">Workflow Optimization</p>
+                <p class="footer-link">Custom Equipment Design</p>
+                <p class="footer-link">VOC Compliance Transition</p>
+                <p class="footer-link">Quality Control Systems</p>
+            </div>
+
+            <div class="footer-section">
+                <h4 class="footer-title">Direct Contact</h4>
+                <a href="tel:971-337-7796" class="contact-method-link">📞 (971) 337-7796</a><br>
+                <a href="mailto:sean@consummate-consulting.com" class="contact-method-link" style="font-size: 0.95rem;">✉️ sean@consummate-consulting.com</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 CONSUMMATE CONSULTING LLC. All rights reserved.</p>
+                <p style="margin-top: 8px;">Architects of Next-Generation American Metal Finishing</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form handling (customize as needed)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you within 24 hours.\n\nFor immediate assistance, please call (971) 337-7796');
+            this.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
