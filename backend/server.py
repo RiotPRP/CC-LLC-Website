@@ -115,50 +115,96 @@ async def submit_contact_form(input: ContactFormCreate):
         # Send email notification (async, non-blocking)
         if RESEND_API_KEY and RECIPIENT_EMAIL:
             email_html = f"""
+            <!DOCTYPE html>
             <html>
-            <head>
-                <style>
-                    body {{ font-family: Arial, sans-serif; background: #121212; color: #e0e0e0; padding: 20px; }}
-                    .container {{ max-width: 600px; margin: 0 auto; background: #1a1a1a; border: 2px solid #ff9f00; padding: 30px; }}
-                    .header {{ color: #ff9f00; font-size: 24px; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #ff9f00; padding-bottom: 10px; }}
-                    .field {{ margin-bottom: 15px; }}
-                    .label {{ color: #ff9f00; font-weight: bold; font-size: 14px; }}
-                    .value {{ color: #e0e0e0; font-size: 16px; margin-top: 5px; }}
-                    .message-box {{ background: #121212; padding: 15px; border-left: 3px solid #ff9f00; margin-top: 10px; }}
-                </style>
-            </head>
-            <body>
-                <div class="container">
-                    <div class="header">New Contact Form Submission - Consummate Consulting</div>
-                    
-                    <div class="field">
-                        <div class="label">Name:</div>
-                        <div class="value">{contact_obj.name}</div>
-                    </div>
-                    
-                    {f'<div class="field"><div class="label">Company:</div><div class="value">{contact_obj.company}</div></div>' if contact_obj.company else ''}
-                    
-                    <div class="field">
-                        <div class="label">Email:</div>
-                        <div class="value"><a href="mailto:{contact_obj.email}" style="color: #ff9f00;">{contact_obj.email}</a></div>
-                    </div>
-                    
-                    {f'<div class="field"><div class="label">Phone:</div><div class="value"><a href="tel:{contact_obj.phone}" style="color: #ff9f00;">{contact_obj.phone}</a></div></div>' if contact_obj.phone else ''}
-                    
-                    <div class="field">
-                        <div class="label">Subject:</div>
-                        <div class="value">{contact_obj.subject}</div>
-                    </div>
-                    
-                    <div class="field">
-                        <div class="label">Message:</div>
-                        <div class="message-box">{contact_obj.message}</div>
-                    </div>
-                    
-                    <div class="field" style="margin-top: 20px; font-size: 12px; color: #888;">
-                        Submitted: {contact_obj.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC')}
-                    </div>
-                </div>
+            <body style="margin: 0; padding: 20px; font-family: Arial, sans-serif; background-color: #121212;">
+                <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto;">
+                    <tr>
+                        <td style="background-color: #1a1a1a; border: 2px solid #ff9f00; padding: 30px;">
+                            <!-- Header -->
+                            <div style="color: #ff9f00; font-size: 24px; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #ff9f00; padding-bottom: 10px;">
+                                🔧 New Contact Form Submission
+                            </div>
+                            
+                            <div style="color: #ffffff; font-size: 18px; margin-bottom: 25px;">
+                                Consummate Consulting
+                            </div>
+                            
+                            <!-- Name -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Name:
+                                </div>
+                                <div style="color: #e0e0e0; font-size: 16px;">
+                                    {contact_obj.name}
+                                </div>
+                            </div>
+                            
+                            {f'''
+                            <!-- Company -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Company:
+                                </div>
+                                <div style="color: #e0e0e0; font-size: 16px;">
+                                    {contact_obj.company}
+                                </div>
+                            </div>
+                            ''' if contact_obj.company else ''}
+                            
+                            <!-- Email -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Email:
+                                </div>
+                                <div style="color: #e0e0e0; font-size: 16px;">
+                                    <a href="mailto:{contact_obj.email}" style="color: #ff9f00; text-decoration: none;">
+                                        {contact_obj.email}
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            {f'''
+                            <!-- Phone -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Phone:
+                                </div>
+                                <div style="color: #e0e0e0; font-size: 16px;">
+                                    <a href="tel:{contact_obj.phone}" style="color: #ff9f00; text-decoration: none;">
+                                        {contact_obj.phone}
+                                    </a>
+                                </div>
+                            </div>
+                            ''' if contact_obj.phone else ''}
+                            
+                            <!-- Subject -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Subject:
+                                </div>
+                                <div style="color: #e0e0e0; font-size: 16px;">
+                                    {contact_obj.subject}
+                                </div>
+                            </div>
+                            
+                            <!-- Message -->
+                            <div style="margin-bottom: 20px;">
+                                <div style="color: #ff9f00; font-weight: bold; font-size: 14px; text-transform: uppercase; margin-bottom: 5px;">
+                                    Message:
+                                </div>
+                                <div style="background-color: #121212; padding: 15px; border-left: 3px solid #ff9f00; margin-top: 10px; color: #e0e0e0; font-size: 16px; line-height: 1.6;">
+                                    {contact_obj.message}
+                                </div>
+                            </div>
+                            
+                            <!-- Timestamp -->
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; color: #888; font-size: 12px;">
+                                Submitted: {contact_obj.timestamp.strftime('%Y-%m-%d at %H:%M:%S UTC')}
+                            </div>
+                        </td>
+                    </tr>
+                </table>
             </body>
             </html>
             """
