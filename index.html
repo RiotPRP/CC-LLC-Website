@@ -1,0 +1,1021 @@
+1|<!DOCTYPE html>
+2|<html lang="en">
+3|<head>
+4|    <meta charset="UTF-8">
+5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+6|    <title>Consummate Consulting | Architects of Metal Finishing</title>
+7|    <link rel="preconnect" href="https://fonts.googleapis.com">
+8|    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+9|    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+10|    <style>
+11|        /* CONSUMMATE CONSULTING - SINGLE PAGE VERSION */
+12|        :root {
+13|            --carbon-black: #000000;
+14|            --slate-dark: #121212;
+15|            --slate-medium: #1a1a1a;
+16|            --steel-light: #e0e0e0;
+17|            --steel-medium: #c0c0c0;
+18|            --steel-dark: #4d4d4d;
+19|            --safety-orange: #ff9f00;
+20|            --safety-orange-hover: #ffb400;
+21|            --border-subtle: rgba(255, 255, 255, 0.1);
+22|            --border-medium: rgba(255, 255, 255, 0.2);
+23|            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+24|            --space-sm: 16px;
+25|            --space-md: 24px;
+26|            --space-lg: 40px;
+27|            --space-xl: 60px;
+28|            --space-xxl: 100px;
+29|            --nav-height: 80px;
+30|        }
+31|
+32|        * {
+33|            box-sizing: border-box;
+34|            margin: 0;
+35|            padding: 0;
+36|        }
+37|
+38|        html {
+39|            scroll-behavior: smooth;
+40|        }
+41|
+42|        body {
+43|            font-family: var(--font-main);
+44|            background: var(--carbon-black);
+45|            color: var(--steel-light);
+46|            line-height: 1.6;
+47|            overflow-x: hidden;
+48|        }
+49|
+50|        h1, h2, h3, h4, h5, h6 {
+51|            line-height: 1.2;
+52|            font-weight: 700;
+53|            color: #ffffff;
+54|        }
+55|
+56|        a {
+57|            color: inherit;
+58|            text-decoration: none;
+59|        }
+60|
+61|        /* NAVIGATION */
+62|        .navbar {
+63|            position: fixed;
+64|            top: 0;
+65|            width: 100%;
+66|            height: var(--nav-height);
+67|            background: rgba(0, 0, 0, 0.95);
+68|            backdrop-filter: blur(10px);
+69|            border-bottom: 1px solid var(--border-subtle);
+70|            z-index: 1000;
+71|            display: flex;
+72|            align-items: center;
+73|            justify-content: space-between;
+74|            padding: 0 7.6923%;
+75|        }
+76|
+77|        .navbar-logo {
+78|            font-size: 1.2rem;
+79|            font-weight: 800;
+80|            letter-spacing: 2px;
+81|        }
+82|
+83|        .logo-consummate {
+84|            color: var(--safety-orange);
+85|        }
+86|
+87|        .logo-consulting {
+88|            color: #ffffff;
+89|        }
+90|
+91|        .navbar-links {
+92|            display: flex;
+93|            gap: 32px;
+94|        }
+95|
+96|        .navbar-link {
+97|            font-size: 0.9rem;
+98|            font-weight: 500;
+99|            text-transform: uppercase;
+100|            letter-spacing: 1px;
+101|            color: var(--steel-dark);
+102|            transition: color 0.3s ease;
+103|        }
+104|
+105|        .navbar-link:hover {
+106|            color: var(--steel-light);
+107|        }
+108|
+109|        .navbar-phone {
+110|            display: flex;
+111|            align-items: center;
+112|            gap: 8px;
+113|            padding: 10px 20px;
+114|            background: rgba(255, 255, 255, 0.05);
+115|            border: 1px solid var(--border-subtle);
+116|            font-size: 0.9rem;
+117|            font-weight: 500;
+118|            transition: all 0.3s ease;
+119|        }
+120|
+121|        .navbar-phone:hover {
+122|            background: var(--safety-orange);
+123|            color: var(--carbon-black);
+124|            border-color: var(--safety-orange);
+125|        }
+126|
+127|        /* BUTTONS */
+128|        .btn-primary {
+129|            background: var(--safety-orange);
+130|            color: var(--carbon-black);
+131|            border: none;
+132|            padding: 14px 32px;
+133|            font-size: 1rem;
+134|            font-weight: 600;
+135|            cursor: pointer;
+136|            transition: all 0.4s ease;
+137|            display: inline-flex;
+138|            align-items: center;
+139|            gap: 8px;
+140|            text-transform: uppercase;
+141|            letter-spacing: 0.5px;
+142|        }
+143|
+144|        .btn-primary:hover {
+145|            background: var(--safety-orange-hover);
+146|            transform: translateY(-2px);
+147|        }
+148|
+149|        .btn-secondary {
+150|            background: rgba(255, 255, 255, 0.05);
+151|            color: var(--steel-light);
+152|            border: 1px solid var(--border-medium);
+153|            padding: 14px 32px;
+154|            font-size: 1rem;
+155|            font-weight: 600;
+156|            cursor: pointer;
+157|            transition: all 0.4s ease;
+158|            display: inline-flex;
+159|            align-items: center;
+160|            gap: 8px;
+161|            text-transform: uppercase;
+162|            letter-spacing: 0.5px;
+163|        }
+164|
+165|        .btn-secondary:hover {
+166|            background: #ffffff;
+167|            color: var(--carbon-black);
+168|            border-color: #ffffff;
+169|        }
+170|
+171|        /* HERO SECTION */
+172|        .hero-section {
+173|            min-height: 90vh;
+174|            display: flex;
+175|            align-items: center;
+176|            justify-content: center;
+177|            padding: var(--space-xxl) 7.6923%;
+178|            margin-top: var(--nav-height);
+179|            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+180|                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80');
+181|            background-size: cover;
+182|            background-position: center;
+183|            position: relative;
+184|        }
+185|
+186|        .hero-content {
+187|            max-width: 1000px;
+188|            margin: 0 auto;
+189|            width: 100%;
+190|            position: relative;
+191|            z-index: 2;
+192|        }
+193|
+194|        .hero-label {
+195|            font-size: 0.85rem;
+196|            font-weight: 700;
+197|            letter-spacing: 3px;
+198|            text-transform: uppercase;
+199|            color: var(--safety-orange);
+200|            margin-bottom: var(--space-md);
+201|        }
+202|
+203|        .hero-title {
+204|            font-size: 4rem;
+205|            font-weight: 800;
+206|            line-height: 1.1;
+207|            margin-bottom: var(--space-md);
+208|            letter-spacing: -1px;
+209|        }
+210|
+211|        .text-brand {
+212|            color: var(--safety-orange);
+213|        }
+214|
+215|        .hero-subtitle {
+216|            font-size: 1.25rem;
+217|            color: var(--steel-medium);
+218|            margin-bottom: var(--space-lg);
+219|            max-width: 700px;
+220|            line-height: 1.6;
+221|        }
+222|
+223|        .hero-cta-group {
+224|            display: flex;
+225|            gap: var(--space-md);
+226|            flex-wrap: wrap;
+227|        }
+228|
+229|        /* SECTIONS */
+230|        section {
+231|            padding: var(--space-xxl) 0;
+232|        }
+233|
+234|        .section-container {
+235|            max-width: 900px;
+236|            margin: 0 auto;
+237|            padding: 0 7.6923%;
+238|        }
+239|
+240|        .section-container-wide {
+241|            max-width: 1200px;
+242|            margin: 0 auto;
+243|            padding: 0 7.6923%;
+244|        }
+245|
+246|        .section-label {
+247|            font-size: 0.75rem;
+248|            font-weight: 700;
+249|            letter-spacing: 3px;
+250|            text-transform: uppercase;
+251|            color: var(--safety-orange);
+252|            margin-bottom: var(--space-sm);
+253|        }
+254|
+255|        .section-title {
+256|            font-size: 3rem;
+257|            font-weight: 800;
+258|            line-height: 1.2;
+259|            margin-bottom: var(--space-md);
+260|        }
+261|
+262|        .section-description {
+263|            font-size: 1.1rem;
+264|            color: var(--steel-medium);
+265|            line-height: 1.6;
+266|            margin-bottom: var(--space-xl);
+267|        }
+268|
+269|        /* MISSION SECTION */
+270|        #mission {
+271|            background: var(--slate-dark);
+272|        }
+273|
+274|        .mission-text {
+275|            font-size: 1.05rem;
+276|            color: var(--steel-medium);
+277|            margin-bottom: var(--space-md);
+278|            line-height: 1.7;
+279|        }
+280|
+281|        .moat-callout {
+282|            display: flex;
+283|            gap: var(--space-md);
+284|            padding: var(--space-lg);
+285|            background: var(--carbon-black);
+286|            border: 2px solid var(--safety-orange);
+287|            margin-top: var(--space-xl);
+288|        }
+289|
+290|        .moat-title {
+291|            font-size: 1.3rem;
+292|            color: var(--safety-orange);
+293|            margin-bottom: var(--space-sm);
+294|            font-weight: 800;
+295|            letter-spacing: 1px;
+296|        }
+297|
+298|        .moat-text {
+299|            font-size: 1.1rem;
+300|            color: var(--steel-light);
+301|            line-height: 1.7;
+302|        }
+303|
+304|        /* COMPLIANCE TIMELINE */
+305|        #compliance {
+306|            background: var(--slate-medium);
+307|        }
+308|
+309|        .timeline-container {
+310|            display: grid;
+311|            gap: var(--space-md);
+312|            margin-bottom: var(--space-xl);
+313|        }
+314|
+315|        .timeline-item {
+316|            display: flex;
+317|            gap: var(--space-lg);
+318|            padding: var(--space-lg);
+319|            background: rgba(255, 255, 255, 0.03);
+320|            border-left: 4px solid var(--border-medium);
+321|            transition: all 0.3s ease;
+322|        }
+323|
+324|        .timeline-critical {
+325|            border-left-color: var(--safety-orange);
+326|            background: rgba(255, 159, 0, 0.05);
+327|        }
+328|
+329|        .timeline-year {
+330|            font-size: 2rem;
+331|            font-weight: 800;
+332|            color: var(--safety-orange);
+333|            min-width: 100px;
+334|        }
+335|
+336|        .timeline-title {
+337|            font-size: 1.5rem;
+338|            margin-bottom: var(--space-sm);
+339|            color: var(--steel-light);
+340|        }
+341|
+342|        .timeline-description {
+343|            color: var(--steel-medium);
+344|            line-height: 1.6;
+345|        }
+346|
+347|        /* VALUE CARDS */
+348|        #values {
+349|            background: var(--carbon-black);
+350|        }
+351|
+352|        .value-grid {
+353|            display: grid;
+354|            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+355|            gap: var(--space-lg);
+356|        }
+357|
+358|        .value-card {
+359|            padding: var(--space-lg);
+360|            background: var(--slate-dark);
+361|            border-left: 3px solid var(--safety-orange);
+362|            transition: all 0.3s ease;
+363|        }
+364|
+365|        .value-card:hover {
+366|            background: var(--slate-medium);
+367|            transform: translateY(-5px);
+368|        }
+369|
+370|        .value-title {
+371|            font-size: 1.5rem;
+372|            margin-bottom: var(--space-md);
+373|            color: var(--steel-light);
+374|        }
+375|
+376|        .value-description {
+377|            color: var(--steel-medium);
+378|            line-height: 1.7;
+379|        }
+380|
+381|        /* SERVICES */
+382|        #services {
+383|            background: var(--slate-dark);
+384|        }
+385|
+386|        .services-grid {
+387|            display: grid;
+388|            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+389|            gap: var(--space-lg);
+390|        }
+391|
+392|        .service-card {
+393|            padding: var(--space-lg);
+394|            background: var(--carbon-black);
+395|            border: 1px solid var(--border-subtle);
+396|            transition: all 0.3s ease;
+397|        }
+398|
+399|        .service-card:hover {
+400|            border-color: var(--safety-orange);
+401|            transform: translateY(-5px);
+402|        }
+403|
+404|        .service-title {
+405|            font-size: 1.5rem;
+406|            margin: var(--space-md) 0;
+407|            color: var(--steel-light);
+408|        }
+409|
+410|        .service-description {
+411|            color: var(--steel-medium);
+412|            line-height: 1.7;
+413|        }
+414|
+415|        /* CATALOG */
+416|        #catalog {
+417|            background: var(--carbon-black);
+418|        }
+419|
+420|        .catalog-grid {
+421|            display: grid;
+422|            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+423|            gap: var(--space-xl);
+424|        }
+425|
+426|        .catalog-card {
+427|            padding: var(--space-xl);
+428|            background: var(--slate-dark);
+429|            border: 1px solid var(--border-subtle);
+430|        }
+431|
+432|        .catalog-title {
+433|            font-size: 1.8rem;
+434|            margin-bottom: var(--space-md);
+435|            color: var(--safety-orange);
+436|        }
+437|
+438|        .catalog-list {
+439|            list-style: none;
+440|            padding: 0;
+441|            margin: var(--space-md) 0;
+442|        }
+443|
+444|        .catalog-list li {
+445|            padding: 8px 0;
+446|            padding-left: var(--space-md);
+447|            color: var(--steel-medium);
+448|            position: relative;
+449|        }
+450|
+451|        .catalog-list li::before {
+452|            content: '→';
+453|            position: absolute;
+454|            left: 0;
+455|            color: var(--safety-orange);
+456|            font-weight: bold;
+457|        }
+458|
+459|        /* CONTACT FORM */
+460|        #contact {
+461|            background: var(--slate-dark);
+462|        }
+463|
+464|        .contact-grid {
+465|            display: grid;
+466|            grid-template-columns: 1fr 1.5fr;
+467|            gap: var(--space-xxl);
+468|        }
+469|
+470|        .contact-method {
+471|            margin-bottom: var(--space-lg);
+472|        }
+473|
+474|        .contact-method-title {
+475|            font-size: 1.1rem;
+476|            margin-bottom: 8px;
+477|            color: var(--steel-light);
+478|        }
+479|
+480|        .contact-method-link {
+481|            color: var(--safety-orange);
+482|            font-size: 1.15rem;
+483|            font-weight: 600;
+484|        }
+485|
+486|        .form-group {
+487|            margin-bottom: var(--space-md);
+488|        }
+489|
+490|        .form-label {
+491|            display: block;
+492|            font-size: 0.95rem;
+493|            font-weight: 600;
+494|            color: var(--steel-light);
+495|            margin-bottom: 8px;
+496|        }
+497|
+498|        .form-input,
+499|        .form-textarea {
+500|            width: 100%;
+501|            background: var(--slate-medium);
+502|            border: 1px solid var(--border-medium);
+503|            color: var(--steel-light);
+504|            padding: 12px 16px;
+505|            font-size: 1rem;
+506|            font-family: var(--font-main);
+507|        }
+508|
+509|        .form-input:focus,
+510|        .form-textarea:focus {
+511|            border-color: var(--safety-orange);
+512|            outline: none;
+513|        }
+514|
+515|        .form-textarea {
+516|            resize: vertical;
+517|            min-height: 150px;
+518|        }
+519|
+520|        /* FOOTER */
+521|        .footer {
+522|            background: var(--carbon-black);
+523|            border-top: 1px solid var(--border-subtle);
+524|            padding: var(--space-xxl) 0 var(--space-lg);
+525|        }
+526|
+527|        .footer-section {
+528|            margin-bottom: var(--space-lg);
+529|        }
+530|
+531|        .footer-title {
+532|            font-size: 1.1rem;
+533|            color: var(--steel-light);
+534|            margin-bottom: var(--space-sm);
+535|            font-weight: 700;
+536|            text-transform: uppercase;
+537|        }
+538|
+539|        .footer-link {
+540|            color: var(--steel-dark);
+541|            font-size: 0.9rem;
+542|            display: block;
+543|            padding: 4px 0;
+544|            transition: color 0.3s ease;
+545|        }
+546|
+547|        .footer-link:hover {
+548|            color: var(--safety-orange);
+549|        }
+550|
+551|        .footer-bottom {
+552|            border-top: 1px solid var(--border-subtle);
+553|            padding-top: var(--space-lg);
+554|            margin-top: var(--space-lg);
+555|            text-align: center;
+556|            color: var(--steel-dark);
+557|            font-size: 0.9rem;
+558|        }
+559|
+560|        /* RESPONSIVE */
+561|        @media (max-width: 968px) {
+562|            .navbar-links {
+563|                display: none;
+564|            }
+565|
+566|            .hero-title {
+567|                font-size: 2.5rem;
+568|            }
+569|
+570|            .section-title {
+571|                font-size: 2rem;
+572|            }
+573|
+574|            .value-grid,
+575|            .services-grid,
+576|            .catalog-grid {
+577|                grid-template-columns: 1fr;
+578|            }
+579|
+580|            .contact-grid {
+581|                grid-template-columns: 1fr;
+582|            }
+583|        }
+584|
+585|        @media (max-width: 768px) {
+586|            .hero-title {
+587|                font-size: 2rem;
+588|            }
+589|
+590|            .hero-cta-group {
+591|                flex-direction: column;
+592|            }
+593|
+594|            .btn-primary,
+595|            .btn-secondary {
+596|                width: 100%;
+597|                justify-content: center;
+598|            }
+599|        }
+600|    </style>
+601|</head>
+602|<body>
+603|    <!-- NAVIGATION -->
+604|    <nav class="navbar">
+605|        <div class="navbar-logo">
+606|            <span class="logo-consummate">CONSUMMATE</span>
+607|            <span class="logo-consulting">CONSULTING</span>
+608|        </div>
+609|        <div class="navbar-links">
+610|            <a href="#home" class="navbar-link">Home</a>
+611|            <a href="#services" class="navbar-link">Services</a>
+612|            <a href="#catalog" class="navbar-link">Catalog</a>
+613|            <a href="#contact" class="navbar-link">Contact</a>
+614|        </div>
+615|        <a href="tel:971-337-7796" class="navbar-phone">
+616|            📞 (971) 337-7796
+617|        </a>
+618|    </nav>
+619|
+620|    <!-- HERO -->
+621|    <section id="home" class="hero-section">
+622|        <div class="hero-content">
+623|            <div class="hero-label">01 // STRATEGIC MISSION</div>
+624|            <h1 class="hero-title">
+625|                The Architects of<br>
+626|                <span class="text-brand">Next-Generation</span><br>
+627|                American Metal Finishing
+628|            </h1>
+629|            <p class="hero-subtitle">
+630|                Bridging the gap between the outdated, high-VOC past and a clean, efficient, 
+631|                and data-driven metal finishing powerhouse.
+632|            </p>
+633|            <div class="hero-cta-group">
+634|                <a href="#contact" class="btn-primary">
+635|                    Schedule Consultation →
+636|                </a>
+637|                <a href="#services" class="btn-secondary">
+638|                    Explore Solutions
+639|                </a>
+640|            </div>
+641|        </div>
+642|    </section>
+643|
+644|    <!-- MISSION -->
+645|    <section id="mission">
+646|        <div class="section-container">
+647|            <div class="section-label">THE CONSUMMATE ADVANTAGE</div>
+648|            <h2 class="section-title">Precision Engineering<br>Meets Strategic Intelligence</h2>
+649|            
+650|            <p class="mission-text">
+651|                Consummate Consulting is a high-level industrial consultancy based in the Pacific Northwest, 
+652|                specializing in the optimization of powder coating and metal finishing operations. We provide 
+653|                a "full-spectrum" solution for finishing shops, ranging from expert site workflow design and 
+654|                quality control implementation to custom engineering of equipment.
+655|            </p>
+656|            <p class="mission-text">
+657|                By leveraging data collection and process analysis, we identify hidden inefficiencies in a shop's 
+658|                production line, showing owners exactly where to focus their capital to maximize productivity and 
+659|                reduce costly downtime.
+660|            </p>
+661|            <p class="mission-text">
+662|                Our physical solutions are powered by a strategic partnership with <strong style="color: var(--safety-orange)">Rohner 
+663|                in Vancouver, WA</strong>, allowing us to design and build large-scale equipment including powder coating 
+664|                booths, high-efficiency ovens, and advanced parts washing systems.
+665|            </p>
+666|
+667|            <div class="moat-callout">
+668|                <div>
+669|                    <h4 class="moat-title">THE COMPETITIVE MOAT</h4>
+670|                    <p class="moat-text">
+671|                        By combining elite process analysis, our ability to see the whole picture, and our innovative and 
+672|                        custom strategies, we build a <strong>"moat"</strong> that resellers cannot match. We aren't just 
+673|                        consultants; we are the architects of the next generation of American metal finishing.
+674|                    </p>
+675|                </div>
+676|            </div>
+677|        </div>
+678|    </section>
+679|
+680|    <!-- COMPLIANCE -->
+681|    <section id="compliance">
+682|        <div class="section-container">
+683|            <div class="section-label">THE REGULATORY SHIFT</div>
+684|            <h2 class="section-title">The 2027 Pivot:<br>Why Timing is Everything</h2>
+685|            <p class="section-description">
+686|                The EPA and OSHA are aggressively moving to ban traditional liquid coatings that contain Volatile 
+687|                Organic Compounds (VOCs). With compliance deadlines extending into January 2027, thousands of 
+688|                traditional painting operations in the United States are facing a <strong>"forced pivot."</strong>
+689|            </p>
+690|
+691|            <div class="timeline-container">
+692|                <div class="timeline-item">
+693|                    <div class="timeline-year">2025</div>
+694|                    <div>
+695|                        <h4 class="timeline-title">Current State</h4>
+696|                        <p class="timeline-description">
+697|                            EPA begins enforcement of VOC restrictions on aerosol coatings. Early adopters gain competitive advantage.
+698|                        </p>
+699|                    </div>
+700|                </div>
+701|
+702|                <div class="timeline-item">
+703|                    <div class="timeline-year">2026</div>
+704|                    <div>
+705|                        <h4 class="timeline-title">Transition Period</h4>
+706|                        <p class="timeline-description">
+707|                            Major manufacturers announce phase-out of high-VOC products. Supply chain disruptions begin for liquid coating materials.
+708|                        </p>
+709|                    </div>
+710|                </div>
+711|
+712|                <div class="timeline-item timeline-critical">
+713|                    <div class="timeline-year">2027</div>
+714|                    <div>
+715|                        <h4 class="timeline-title">Compliance Deadline</h4>
+716|                        <p class="timeline-description">
+717|                            Full enforcement of VOC bans on solvent-based coatings. Non-compliant operations face penalties and market exclusion.
+718|                        </p>
+719|                    </div>
+720|                </div>
+721|
+722|                <div class="timeline-item">
+723|                    <div class="timeline-year">2028+</div>
+724|                    <div>
+725|                        <h4 class="timeline-title">Post-Transition Market</h4>
+726|                        <p class="timeline-description">
+727|                            Powder coating becomes industry standard. Shops that transitioned early dominate market share.
+728|                        </p>
+729|                    </div>
+730|                </div>
+731|            </div>
+732|
+733|            <div style="text-align: center; margin-top: var(--space-xl);">
+734|                <a href="#contact" class="btn-primary">
+735|                    Start Your Transition Plan →
+736|                </a>
+737|            </div>
+738|        </div>
+739|    </section>
+740|
+741|    <!-- VALUES -->
+742|    <section id="values">
+743|        <div class="section-container-wide">
+744|            <div class="section-label">WHAT SETS US APART</div>
+745|            <h2 class="section-title">Solving the Crisis<br>While Protecting Your Future</h2>
+746|
+747|            <div class="value-grid">
+748|                <div class="value-card">
+749|                    <h3 class="value-title">Innovative & Exclusive Solutions</h3>
+750|                    <p class="value-description">
+751|                        Our analytical approach identifies root causes, not just symptoms. We provide data-driven solutions 
+752|                        that create measurable ROI and long-term competitive advantages.
+753|                    </p>
+754|                </div>
+755|
+756|                <div class="value-card">
+757|                    <h3 class="value-title">Elite Process Architecture</h3>
+758|                    <p class="value-description">
+759|                        We design complete production ecosystems—from material flow to quality control—ensuring every element 
+760|                        works in perfect harmony for maximum efficiency.
+761|                    </p>
+762|                </div>
+763|
+764|                <div class="value-card">
+765|                    <h3 class="value-title">24/7 Expert Access</h3>
+766|                    <p class="value-description">
+767|                        Our tiered support subscriptions mean you're never alone when emergencies strike. From process advice 
+768|                        to on-site corrections, we protect your uptime.
+769|                    </p>
+770|                </div>
+771|            </div>
+772|        </div>
+773|    </section>
+774|
+775|    <!-- SERVICES -->
+776|    <section id="services">
+777|        <div class="section-container-wide">
+778|            <div class="section-label">03 // ELITE INTELLIGENCE</div>
+779|            <h2 class="section-title">Comprehensive<br>Consulting Services</h2>
+780|
+781|            <div class="services-grid">
+782|                <div class="service-card">
+783|                    <h3 class="service-title">Full-Spectrum Workflow Optimization</h3>
+784|                    <p class="service-description">
+785|                        We leverage data collection and process analysis to identify hidden inefficiencies in your production line, 
+786|                        showing you exactly where to focus capital to maximize productivity and reduce costly downtime.
+787|                    </p>
+788|                </div>
+789|
+790|                <div class="service-card">
+791|                    <h3 class="service-title">Custom Equipment Engineering</h3>
+792|                    <p class="service-description">
+793|                        Design and engineering of powder coating booths, high-efficiency ovens, and advanced parts washing systems. 
+794|                        Every component is engineered to fit your specific workflow requirements.
+795|                    </p>
+796|                </div>
+797|
+798|                <div class="service-card">
+799|                    <h3 class="service-title">Quality Control Implementation</h3>
+800|                    <p class="service-description">
+801|                        Establish measurement protocols, defect tracking systems, and operator training programs to ensure consistent, 
+802|                        high-quality output that meets or exceeds industry standards.
+803|                    </p>
+804|                </div>
+805|
+806|                <div class="service-card">
+807|                    <h3 class="service-title">VOC Compliance Transition</h3>
+808|                    <p class="service-description">
+809|                        Strategic planning and execution for shops converting from liquid coatings to powder coating systems. 
+810|                        We navigate EPA and OSHA requirements to ensure you meet 2027 deadlines.
+811|                    </p>
+812|                </div>
+813|
+814|                <div class="service-card">
+815|                    <h3 class="service-title">Custom Parts Racking Design</h3>
+816|                    <p class="service-description">
+817|                        Innovative racking solutions that maximize oven capacity, ensure proper grounding, and facilitate efficient 
+818|                        material flow through your entire coating process.
+819|                    </p>
+820|                </div>
+821|
+822|                <div class="service-card">
+823|                    <h3 class="service-title">Operational Training Programs</h3>
+824|                    <p class="service-description">
+825|                        Staff investment programs covering quality control techniques, racking efficiency, equipment maintenance, 
+826|                        and leadership development for your production teams.
+827|                    </p>
+828|                </div>
+829|            </div>
+830|        </div>
+831|    </section>
+832|
+833|    <!-- CATALOG -->
+834|    <section id="catalog">
+835|        <div class="section-container-wide">
+836|            <div class="section-label">02 // CUSTOM ENGINEERING</div>
+837|            <h2 class="section-title">Flagship Equipment<br><span class="text-brand">Coming Soon</span></h2>
+838|            <p class="section-description">
+839|                We're finalizing the specifications for our flagship powder coating oven and booth designs. 
+840|                Each system will be custom-built to meet your shop's exact requirements.
+841|            </p>
+842|
+843|            <div class="catalog-grid">
+844|                <div class="catalog-card">
+845|                    <h3 class="catalog-title">Flagship Powder Coating Oven</h3>
+846|                    <p class="value-description" style="margin-bottom: var(--space-md);">
+847|                        High-efficiency batch and conveyor ovens designed to your specifications. 
+848|                        Custom chamber sizes, multiple heat source options, and precision temperature control.
+849|                    </p>
+850|                    <h4 style="color: var(--safety-orange); margin-bottom: var(--space-sm);">General Capabilities:</h4>
+851|                    <ul class="catalog-list">
+852|                        <li>Custom chamber dimensions to fit your parts</li>
+853|                        <li>Temperature range: 200°F - 500°F</li>
+854|                        <li>Natural gas or electric heating</li>
+855|                        <li>PLC controls with programmable profiles</li>
+856|                        <li>Energy-efficient insulation systems</li>
+857|                    </ul>
+858|                </div>
+859|
+860|                <div class="catalog-card">
+861|                    <h3 class="catalog-title">Flagship Powder Coating Booth</h3>
+862|                    <p class="value-description" style="margin-bottom: var(--space-md);">
+863|                        Advanced application booths with optimal airflow, powder recovery, and ergonomic design. 
+864|                        Built to maximize efficiency and minimize material waste. All booths come equipped with variable 
+865|                        speed drives on fans for precise airflow control.
+866|                    </p>
+867|                    <h4 style="color: var(--safety-orange); margin-bottom: var(--space-sm);">General Capabilities:</h4>
+868|                    <ul class="catalog-list">
+869|                        <li>Custom booth dimensions for your workflow</li>
+870|                        <li>Optimal face velocity (100-150 FPM)</li>
+871|                        <li>Variable speed drive fans for precise control</li>
+872|                        <li>Cartridge or cyclone powder recovery</li>
+873|                        <li>Class I Div. II certified lighting</li>
+874|                        <li>Up to 95% powder reclaim capability</li>
+875|                    </ul>
+876|                </div>
+877|            </div>
+878|
+879|            <div style="text-align: center; margin-top: var(--space-xl); padding: var(--space-lg); background: var(--slate-medium); border: 2px solid var(--safety-orange);">
+880|                <p style="font-size: 1.1rem; margin-bottom: var(--space-md);">
+881|                    Interested in learning more about our custom equipment solutions? Contact us to discuss your specific needs 
+882|                    and get early access to our flagship designs.
+883|                </p>
+884|                <a href="#contact" class="btn-primary">
+885|                    Schedule Consultation →
+886|                </a>
+887|            </div>
+888|        </div>
+889|    </section>
+890|
+891|    <!-- CONTACT -->
+892|    <section id="contact">
+893|        <div class="section-container-wide">
+894|            <div class="section-label">DIRECT COMMAND LINE</div>
+895|            <h2 class="section-title">Let's Transform<br><span class="text-brand">Your Operation</span></h2>
+896|
+897|            <div class="contact-grid">
+898|                <div>
+899|                    <div class="contact-method">
+900|                        <h4 class="contact-method-title">Phone</h4>
+901|                        <a href="tel:971-337-7796" class="contact-method-link">(971) 337-7796</a>
+902|                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Available 24/7 for support tier clients</p>
+903|                    </div>
+904|
+905|                    <div class="contact-method">
+906|                        <h4 class="contact-method-title">Email</h4>
+907|                        <a href="mailto:sean@consummate-consulting.com" class="contact-method-link">sean@consummate-consulting.com</a>
+908|                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Response within 24 hours</p>
+909|                    </div>
+910|
+911|                    <div class="contact-method">
+912|                        <h4 class="contact-method-title">Location</h4>
+913|                        <p class="value-description">Pacific Northwest</p>
+914|                        <p style="color: var(--steel-dark); font-size: 0.9rem;">Serving the Pacific Northwest and beyond</p>
+915|                    </div>
+916|                </div>
+917|
+918|                <div>
+919|                    <h3 style="font-size: 1.8rem; margin-bottom: var(--space-md);">Request a Consultation</h3>
+920|                    <form id="contactForm">
+921|                        <div class="form-group">
+922|                            <label for="name" class="form-label">Full Name *</label>
+923|                            <input type="text" id="name" name="name" class="form-input" required>
+924|                        </div>
+925|
+926|                        <div class="form-group">
+927|                            <label for="email" class="form-label">Email Address *</label>
+928|                            <input type="email" id="email" name="email" class="form-input" required>
+929|                        </div>
+930|
+931|                        <div class="form-group">
+932|                            <label for="phone" class="form-label">Phone Number *</label>
+933|                            <input type="tel" id="phone" name="phone" class="form-input" required>
+934|                        </div>
+935|
+936|                        <div class="form-group">
+937|                            <label for="message" class="form-label">Message *</label>
+938|                            <textarea id="message" name="message" class="form-textarea" required></textarea>
+939|                        </div>
+940|
+941|                        <button type="submit" class="btn-primary" style="width: 100%;">
+942|                            Send Message →
+943|                        </button>
+944|
+945|                        <p style="font-size: 0.85rem; color: var(--steel-dark); margin-top: var(--space-sm); text-align: center;">
+946|                            * Required fields. Your information is confidential.
+947|                        </p>
+948|                    </form>
+949|                </div>
+950|            </div>
+951|        </div>
+952|    </section>
+953|
+954|    <!-- FOOTER -->
+955|    <footer class="footer">
+956|        <div class="section-container">
+957|            <div class="footer-section">
+958|                <div class="navbar-logo" style="margin-bottom: var(--space-md);">
+959|                    <span class="logo-consummate">CONSUMMATE</span>
+960|                    <span class="logo-consulting">CONSULTING</span>
+961|                </div>
+962|                <p style="color: var(--steel-medium); margin-bottom: var(--space-sm);">
+963|                    Architects of Next-Generation American Metal Finishing
+964|                </p>
+965|                <p style="color: var(--steel-dark);">📍 Pacific Northwest</p>
+966|            </div>
+967|
+968|            <div class="footer-section">
+969|                <h4 class="footer-title">Navigation</h4>
+970|                <a href="#home" class="footer-link">Home</a>
+971|                <a href="#services" class="footer-link">Services</a>
+972|                <a href="#catalog" class="footer-link">Catalog</a>
+973|                <a href="#contact" class="footer-link">Contact</a>
+974|            </div>
+975|
+976|            <div class="footer-section">
+977|                <h4 class="footer-title">Core Services</h4>
+978|                <p class="footer-link">Workflow Optimization</p>
+979|                <p class="footer-link">Custom Equipment Design</p>
+980|                <p class="footer-link">VOC Compliance Transition</p>
+981|                <p class="footer-link">Quality Control Systems</p>
+982|            </div>
+983|
+984|            <div class="footer-section">
+985|                <h4 class="footer-title">Direct Contact</h4>
+986|                <a href="tel:971-337-7796" class="contact-method-link">📞 (971) 337-7796</a><br>
+987|                <a href="mailto:sean@consummate-consulting.com" class="contact-method-link" style="font-size: 0.95rem;">✉️ sean@consummate-consulting.com</a>
+988|            </div>
+989|
+990|            <div class="footer-bottom">
+991|                <p>© 2025 CONSUMMATE CONSULTING LLC. All rights reserved.</p>
+992|                <p style="margin-top: 8px;">Architects of Next-Generation American Metal Finishing</p>
+993|            </div>
+994|        </div>
+995|    </footer>
+996|
+997|    <script>
+998|        // Simple form handling (customize as needed)
+999|        document.getElementById('contactForm').addEventListener('submit', function(e) {
+1000|            e.preventDefault();
+1001|            alert('Thank you for your message! We will contact you within 24 hours.\n\nFor immediate assistance, please call (971) 337-7796');
+1002|            this.reset();
+1003|        });
+1004|
+1005|        // Smooth scroll for anchor links
+1006|        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+1007|            anchor.addEventListener('click', function (e) {
+1008|                e.preventDefault();
+1009|                const target = document.querySelector(this.getAttribute('href'));
+1010|                if (target) {
+1011|                    target.scrollIntoView({
+1012|                        behavior: 'smooth',
+1013|                        block: 'start'
+1014|                    });
+1015|                }
+1016|            });
+1017|        });
+1018|    </script>
+1019|</body>
+1020|</html>
+[End of file]

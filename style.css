@@ -1,0 +1,19 @@
+.cc-header {
+    padding: 20px 0;
+    background-color: #ffffff; /* Contrast white */
+    border-bottom: 2px solid #FF4D00; /* Safety Orange accent */
+    display: flex;
+    justify-content: center; /* Forces visual center */
+}
+
+.hardened-logo {
+    max-height: 100px; /* Adjust scale for CEO look */
+    width: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
